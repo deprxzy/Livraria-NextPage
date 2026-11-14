@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categorias | NextPage</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/categorias.css">
+</head>
+<body>
+  <header>
+    <div class="container barra-navegacao">
+      <a class="logo-livraria" href="index.html">
+        Next<span>Page</span>
+      </a>
+
+      <div class="caixa-pesquisa">
+        <input type="search" id="campo-pesquisa" placeholder="Pesquise livros, autores e categorias..." aria-label="Pesquisar livros" autocomplete="off">
+        <button type="button" id="btn-pesquisa">Buscar</button>
+      </div>
+
+      <button class="btn-hamburguer" id="btn-hamburguer" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="menu-navegacao" id="menu-navegacao">
+        <a href="index.html">Início</a>
+        <a href="livros.html">Livros</a>
+        <a href="categorias.html">Categorias</a>
+      </nav>
+
+      <div class="acoes-navbar">
+        <a href="login.html" class="link-login">Login</a>
+        <a href="carrinho.html" class="botao-carrinho">Carrinho</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container pagina-categorias">
+      <section class="topo-categorias">
+          <div>
+              <span>Explore por interesse</span>
+              <h1>Categorias</h1>
+              <p>
+                  Encontre livros por área de estudo, estilo de leitura ou objetivo pessoal.
+                  Escolha uma categoria e descubra novos títulos para sua estante.
+              </p>
+          </div>
+
+          <a href="livros.html">Ver todos os livros</a>
+      </section>
+
+      <section class="grade-categorias-completa"
+               id="grade-categorias"
+               aria-label="Lista de categorias">
+
+          <p>Carregando categorias...</p>
+
+      </section>
+      <div class="acoes-categorias">
+          <a href="livros.html" class="btn-ver-todos-categorias">
+              Ver todos os livros
+          </a>
+      </div>
+
+      <section class="livros-por-categoria">
+          <div class="titulo-secao">
+              <div>
+                  <span>Os favoritos dos leitores</span>
+                  <h2>Destaques</h2>
+              </div>
+
+              <a href="livros.html">Ver catálogo</a>
+          </div>
+
+          <div class="grade-livros" id="livros-mais-vendidos">
+              <p>Carregando os livros mais vendidos...</p>
+          </div>
+      </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="conteudo-rodape">
+        <div class="coluna-rodape coluna-principal">
+          <h3>NextPage</h3>
+          <p>
+            Sua livraria online moderna com os melhores livros para aprendizado,
+            entretenimento e desenvolvimento pessoal.
+          </p>
+        </div>
+
+        <div class="coluna-rodape">
+          <h3>Institucional</h3>
+          <a href="sobre.html">Sobre nós</a>
+          <a href="suporte.html">Central de Suporte</a>
+          <a href="termos.html">Termos de uso</a>
+        </div>
+
+        <div class="coluna-rodape">
+          <h3>Categorias</h3>
+          <a href="categorias.html">Programação</a>
+          <a href="categorias.html">Tecnologia</a>
+          <a href="categorias.html">Ficção</a>
+        </div>
+
+        <div class="coluna-rodape">
+          <h3>Atendimento</h3>
+          <p>Email: contato@nextpage.com</p>
+          <p>Telefone: (11) 99999-9999</p>
+        </div>
+      </div>
+
+      <div class="rodape-final">
+        © 2026 NextPage Livraria - Todos os direitos reservados.
+      </div>
+    </div>
+  </footer>
+  <script src="js/utils.js"></script>
+  
+  <script src="js/carrinho.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/livros.js"></script>
+  <script src="js/detalhes.js"></script>
+  <script src="js/pesquisa.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/categorias.js"></script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contato | NextPage</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/contato.css">
+</head>
+<body>
+  <header>
+    <div class="container barra-navegacao">
+      <a class="logo-livraria" href="index.html">
+        Next<span>Page</span>
+      </a>
+
+      <div class="caixa-pesquisa">
+        <input type="search" id="campo-pesquisa" placeholder="Pesquise livros, autores e categorias..." aria-label="Pesquisar livros" autocomplete="off">
+        <button type="button" id="btn-pesquisa">Buscar</button>
+      </div>
+
+      <button class="btn-hamburguer" id="btn-hamburguer" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="menu-navegacao" id="menu-navegacao">
+        <a href="index.html">Início</a>
+        <a href="livros.html">Livros</a>
+        <a href="categorias.html">Categorias</a>
+      </nav>
+
+      <div class="acoes-navbar">
+        <a href="login.html" class="link-login">Login</a>
+        <a href="carrinho.html" class="botao-carrinho">Carrinho</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container pagina-contato">
+    <section class="topo-contato">
+      <div>
+        <span>Atendimento</span>
+        <h1>Fale com a NextPage</h1>
+        <p>
+          Precisa de ajuda com pedidos, livros, entregas ou cadastro?
+          Envie sua mensagem e nossa equipe retorna o mais rápido possível.
+        </p>
+      </div>
+    </section>
+
+    <section class="layout-contato">
+      <div class="painel-contato">
+        <div class="cabecalho-contato">
+          <span>Mensagem</span>
+          <h2>Envie sua solicitação</h2>
+          <p>Preencha os campos abaixo para entrarmos em contato com você.</p>
+        </div>
+
+        <form class="formulario-contato">
+          <div class="grade-campos-contato">
+            <div class="campo-contato">
+              <label for="nome">Nome</label>
+              <input id="nome" type="text" placeholder="Seu nome completo" required autocomplete="name">
+            </div>
+
+            <div class="campo-contato">
+              <label for="email">E-mail</label>
+              <input id="email" type="email" placeholder="seuemail@exemplo.com" required autocomplete="email" pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$" title="Digite um e-mail válido, como nome@dominio.com">
+            </div>
+          </div>
+
+          <div class="grade-campos-contato">
+            <div class="campo-contato">
+              <label for="telefone">Telefone</label>
+              <input id="telefone" type="tel" placeholder="11999999999" autocomplete="tel" inputmode="numeric" minlength="11" maxlength="11" pattern="[0-9]{11}" title="Digite DDD + 9 dígitos do celular, apenas números">
+            </div>
+
+            <div class="campo-contato">
+              <label for="assunto">Assunto</label>
+              <select id="assunto" required>
+                <option>Pedido</option>
+                <option>Entrega</option>
+                <option>Pagamento</option>
+                <option>Cadastro</option>
+                <option>Outros</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="campo-contato">
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" rows="6" placeholder="Conte como podemos ajudar" required minlength="10"></textarea>
+          </div>
+
+          <button type="submit">Enviar mensagem</button>
+        </form>
+      </div>
+
+      <aside class="informacoes-contato">
+        <div class="cartao-atendimento">
+          <span>E-mail</span>
+          <strong>contato@nextpage.com</strong>
+          <p>Respondemos em até 1 dia útil.</p>
+        </div>
+
+        <div class="cartao-atendimento">
+          <span>Telefone</span>
+          <strong>(11) 99999-9999</strong>
+          <p>Atendimento de segunda a sexta.</p>
+        </div>
+
+        <div class="cartao-atendimento">
+          <span>Horário</span>
+          <strong>08h às 18h</strong>
+          <p>Exceto feriados nacionais.</p>
+        </div>
+
+        <div class="cartao-atendimento destaque">
+          <span>Pedidos</span>
+          <strong>Tenha o número em mãos</strong>
+          <p>Isso ajuda nossa equipe a localizar sua compra mais rápido.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="duvidas-contato">
+      <div class="titulo-secao">
+        <div>
+          <span>Ajuda rápida</span>
+          <h2>Dúvidas frequentes</h2>
+        </div>
+      </div>
+
+      <div class="grade-duvidas">
+        <article>
+          <h3>Como acompanho meu pedido?</h3>
+          <p>Após a confirmação da compra, você recebe as atualizações por e-mail.</p>
+        </article>
+
+        <article>
+          <h3>Posso trocar um livro?</h3>
+          <p>Sim. A troca pode ser solicitada em até 7 dias após o recebimento.</p>
+        </article>
+
+        <article>
+          <h3>Quais formas de pagamento aceitam?</h3>
+          <p>Aceitamos cartão de crédito, Pix e boleto bancário.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="conteudo-rodape">
+        <div class="coluna-rodape coluna-principal">
+          <h3>NextPage</h3>
+          <p>
+            Sua livraria online moderna com os melhores livros para aprendizado,
+            entretenimento e desenvolvimento pessoal.
+          </p>
+        </div>
+
+        <div class="coluna-rodape">
+          <h3>Institucional</h3>
+          <a href="sobre.html">Sobre nós</a>
+          <a href="contato.html">Contato</a>
+          <a href="termos.html">Termos de uso</a>
+        </div>
+
+        <div class="coluna-rodape">
+          <h3>Categorias</h3>
+          <a href="categorias.html">Programação</a>
+          <a href="categorias.html">Tecnologia</a>
+          <a href="categorias.html">Ficção</a>
+        </div>
+
+        <div class="coluna-rodape">
+          <h3>Atendimento</h3>
+          <p>Email: contato@nextpage.com</p>
+          <p>Telefone: (11) 99999-9999</p>
+        </div>
+      </div>
+
+      <div class="rodape-final">
+        © 2026 NextPage Livraria - Todos os direitos reservados.
+      </div>
+    </div>
+  </footer>
+  <script src="js/utils.js"></script>
+  <script src="js/catalogo.js"></script>
+  <script src="js/carrinho.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/livros.js"></script>
+  <script src="js/detalhes.js"></script>
+  <script src="js/pesquisa.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

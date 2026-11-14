@@ -1,0 +1,215 @@
+.pagina-ativa {
+  color: var(--azul-claro);
+}
+
+.pagina-livros {
+  padding-top: 42px;
+}
+
+.topo-catalogo {
+  padding: 58px 64px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, var(--azul-escuro), var(--azul-medio));
+  color: var(--branco);
+}
+
+.topo-catalogo span {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background-color: rgba(96, 165, 250, 0.16);
+  color: #bfdbfe;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.topo-catalogo h1 {
+  margin-bottom: 18px;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 1.05;
+}
+
+.topo-catalogo p {
+  max-width: 760px;
+  color: #dbeafe;
+  font-size: 1.08rem;
+  line-height: 1.75;
+}
+
+.filtros-livros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 34px 0 34px;
+}
+
+.filtros-livros button {
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  background-color: var(--branco);
+  color: var(--texto-suave);
+  font-weight: 800;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.filtros-livros button:hover,
+.filtros-livros .ativo {
+  border-color: var(--azul);
+  background-color: var(--azul);
+  color: var(--branco);
+  transform: translateY(-2px);
+}
+
+.mensagem-filtro-vazio {
+  grid-column: 1 / -1;
+  padding: 22px;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  background-color: var(--branco);
+  color: var(--texto-suave);
+  font-weight: 700;
+  text-align: center;
+}
+
+.catalogo-livros {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: 28px;
+  margin-bottom: 40px;
+}
+
+.escondido {
+  display: none !important;
+}
+
+.catalogo-livros .card-livro {
+  position: relative;
+}
+
+.catalogo-livros .card-livro.oculto {
+  display: none !important;
+}
+
+.catalogo-livros .card-livro img {
+  height: 360px;
+  padding: 18px;
+  object-fit: contain;
+  background-color: #eff6ff;
+}
+
+.badge-livro {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background-color: var(--azul);
+  color: var(--branco);
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
+}
+
+.catalogo-livros .informacoes-livro {
+  padding: 20px;
+}
+
+.autor-livro {
+  min-height: 22px;
+}
+
+.avaliacao-card {
+  margin-top: 12px;
+  color: #f59e0b;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.avaliacao-card span {
+  color: var(--texto-suave);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.catalogo-livros .preco-livro {
+  margin-top: auto;
+  padding-top: 18px;
+  font-size: 1.8rem;
+}
+
+.catalogo-livros .informacoes-livro button {
+  text-transform: none;
+}
+
+@media (max-width: 768px) {
+  .pagina-livros { padding-top: 20px; }
+
+  .topo-catalogo {
+    padding: 32px 22px;
+    border-radius: 16px;
+    text-align: center;
+  }
+
+  .topo-catalogo p { margin: 0 auto; }
+
+  .filtros-livros {
+    justify-content: flex-start;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .filtros-livros::-webkit-scrollbar { display: none; }
+
+  .filtros-livros button { flex-shrink: 0; }
+
+  .catalogo-livros {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .catalogo-livros .card-livro img { height: 220px; }
+}
+
+@media (max-width: 480px) {
+  .catalogo-livros {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .catalogo-livros .card-livro img { height: 190px; }
+
+  .topo-catalogo h1 { font-size: 1.6rem; }
+}
+
+/* ── Mensagem de pesquisa vazia ────────────────────────────────── */
+
+.mensagem-pesquisa-vazia {
+  grid-column: 1 / -1;
+  padding: 48px 24px;
+  border: 1px dashed var(--borda);
+  border-radius: 16px;
+  background-color: var(--branco);
+  color: var(--texto-suave);
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.mensagem-pesquisa-vazia::before {
+  content: "🔍";
+  display: block;
+  font-size: 2rem;
+  margin-bottom: 12px;
+}

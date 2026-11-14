@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrinho | NextPage</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/carrinho.css">
+</head>
+<body>
+  <header>
+    <div class="container barra-navegacao">
+      <a class="logo-livraria" href="index.html">
+        Next<span>Page</span>
+      </a>
+
+      <div class="caixa-pesquisa">
+        <input type="search" id="campo-pesquisa" placeholder="Pesquise livros, autores e categorias..." aria-label="Pesquisar livros" autocomplete="off">
+        <button type="button" id="btn-pesquisa">Buscar</button>
+      </div>
+
+      <button class="btn-hamburguer" id="btn-hamburguer" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="menu-navegacao" id="menu-navegacao">
+        <a href="index.html">Início</a>
+        <a href="livros.html">Livros</a>
+        <a href="categorias.html">Categorias</a>
+      </nav>
+
+      <div class="acoes-navbar">
+        <a href="login.html" class="link-login">Login</a>
+        <a href="carrinho.html" class="botao-carrinho">Carrinho</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container pagina-carrinho">
+    <section class="topo-carrinho">
+      <div>
+        <span>Seu pedido</span>
+        <h1>Carrinho de compras</h1>
+        <p>Revise os livros escolhidos, ajuste quantidades e confira o resumo antes de finalizar.</p>
+      </div>
+
+      <a href="livros.html">Continuar comprando</a>
+    </section>
+
+    <section class="etapas-compra" aria-label="Etapas da compra">
+      <div class="etapa ativa">
+        <strong>1</strong>
+        <span>Carrinho</span>
+      </div>
+
+      <div class="etapa">
+        <strong>2</strong>
+        <span>Entrega</span>
+      </div>
+
+      <div class="etapa">
+        <strong>3</strong>
+        <span>Pagamento</span>
+      </div>
+    </section>
+
+    <section class="layout-carrinho">
+        <div class="lista-carrinho">
+            <div class="cabecalho-lista">
+                <h2>Itens no carrinho</h2>
+                <span>0 produtos</span>
+            </div>
+            <div class="opcoes-carrinho">
+                <form class="caixa-cupom">
+                    <label for="cupom">Cupom de desconto</label>
+                    <div>
+                        <input id="cupom" type="text" placeholder="Digite seu cupom">
+                        <button type="submit">Aplicar</button>
+                    </div>
+                </form>
+
+                <form class="caixa-frete">
+                    <label for="cep">Calcular frete</label>
+                    <div>
+                        <input id="cep" type="text" placeholder="00000-000">
+                        <button type="submit">Calcular</button>
+                    </div>
+                </form>
+            </div>
+            </div>
+            <aside class="resumo-pedido">
+                <h2>Resumo do pedido</h2>
+
+                <div class="linha-resumo">
+                    <span>Subtotal</span>
+                    <strong>R$ 0,00</strong>
+                </div>
+
+                <div class="linha-resumo">
+                    <span>Desconto</span>
+                    <strong>R$ 0,00</strong>
+                </div>
+
+                <div class="linha-resumo">
+                    <span>Frete</span>
+                    <strong>R$ 0,00</strong>
+                </div>
+
+                <div class="linha-total">
+                    <span>Total</span>
+                    <strong>R$ 0,00</strong>
+                </div>
+
+                <a class="botao-finalizar" href="checkout.html">
+                    Finalizar compra
+                </a>
+            </aside>
+
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="conteudo-rodape">
+        <div class="coluna-rodape coluna-principal">
+          <h3>NextPage</h3>
+          <p>
+            Sua livraria online moderna com os melhores livros para aprendizado,
+            entretenimento e desenvolvimento pessoal.
+          </p>
+        </div>
+
+        <div class="coluna-rodape">
+          <h3>Institucional</h3>
+          <a href="sobre.html">Sobre nós</a>
+          <a href="suporte.html">Central de Suporte</a>
+          <a href="termos.html">Termos de uso</a>
+        </div>
+
+        <div class="coluna-rodape">
+          <h3>Categorias</h3>
+          <a href="categorias.html">Programação</a>
+          <a href="categorias.html">Tecnologia</a>
+          <a href="categorias.html">Ficção</a>
+        </div>
+
+        <div class="coluna-rodape">
+          <h3>Atendimento</h3>
+          <p>Email: contato@nextpage.com</p>
+          <p>Telefone: (11) 99999-9999</p>
+        </div>
+      </div>
+
+      <div class="rodape-final">
+        © 2026 NextPage Livraria - Todos os direitos reservados.
+      </div>
+    </div>
+  </footer>
+  <script src="js/utils.js"></script>
+  
+  <script src="js/carrinho.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/livros.js"></script>
+  <script src="js/detalhes.js"></script>
+  <script src="js/pesquisa.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  
+</body>
+</html>

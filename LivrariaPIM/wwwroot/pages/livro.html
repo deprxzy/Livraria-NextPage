@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalhes do livro | NextPage</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/livro.css">
+</head>
+<body>
+  <header>
+    <div class="container barra-navegacao">
+      <a class="logo-livraria" href="index.html">
+        Next<span>Page</span>
+      </a>
+
+      <div class="caixa-pesquisa">
+        <input type="search" id="campo-pesquisa" placeholder="Pesquise livros, autores e categorias..." aria-label="Pesquisar livros" autocomplete="off">
+        <button type="button" id="btn-pesquisa">Buscar</button>
+      </div>
+
+      <button class="btn-hamburguer" id="btn-hamburguer" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="menu-navegacao" id="menu-navegacao">
+        <a href="index.html">Início</a>
+        <a href="livros.html">Livros</a>
+        <a href="categorias.html">Categorias</a>
+      </nav>
+
+      <div class="acoes-navbar">
+        <a href="login.html" class="link-login">Login</a>
+        <a href="carrinho.html" class="botao-carrinho">Carrinho</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container pagina-detalhe">
+      <a class="voltar-catalogo" href="livros.html">Voltar para livros</a>
+
+
+      <section class="detalhe-livro" style="visibility: hidden;">
+          <div class="capa-detalhe">
+              <span class="badge-detalhe" hidden></span>
+              <img src="" alt="Capa do livro">
+          </div>
+
+          <div class="conteudo-detalhe">
+              <span class="categoria-livro"></span>
+              <h1></h1>
+              <p class="autor-detalhe"></p>
+
+              <div class="avaliacao-detalhe" hidden>
+                  <span></span>
+                  <strong></strong>
+                  <p></p>
+              </div>
+
+              <p class="descricao-curta"></p>
+
+              <div class="compra-detalhe">
+                  <div>
+                      <span class="rotulo-preco">Preço</span>
+                      <strong class="preco-detalhe"></strong>
+                      <span class="parcelamento-detalhe"></span>
+                  </div>
+
+                  <button type="button">Adicionar ao carrinho</button>
+              </div>
+          </div>
+      </section>
+
+
+
+      <section class="informacoes-produto" style="visibility: hidden;">
+          <div class="bloco-descricao">
+              <h2>Sobre o livro</h2>
+              <p></p>
+              <p></p>
+          </div>
+
+          <aside class="ficha-tecnica">
+              <h2>Detalhes do produto</h2>
+
+              <dl>
+                  <div>
+                      <dt>Autor</dt>
+                      <dd></dd>
+                  </div>
+
+                  <div>
+                      <dt>Editora</dt>
+                      <dd></dd>
+                  </div>
+
+                  <div>
+                      <dt>Páginas</dt>
+                      <dd></dd>
+                  </div>
+
+                  <div>
+                      <dt>Idioma</dt>
+                      <dd></dd>
+                  </div>
+
+                  <div>
+                      <dt>Categoria</dt>
+                      <dd></dd>
+                  </div>
+
+                  <div>
+                      <dt>Formato</dt>
+                      <dd></dd>
+                  </div>
+              </dl>
+          </aside>
+      </section>
+
+
+      <section class="livros-relacionados">
+          <div class="titulo-secao">
+              <div>
+                  <span>Você também pode gostar</span>
+                  <h2>Livros relacionados</h2>
+              </div>
+
+              <a href="livros.html">Ver todos</a>
+          </div>
+
+          <div class="grade-livros" id="grade-livros-relacionados">
+              <p>Carregando livros relacionados...</p>
+          </div>
+
+      </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="conteudo-rodape">
+        <div class="coluna-rodape coluna-principal">
+          <h3>NextPage</h3>
+          <p>
+            Sua livraria online moderna com os melhores livros para aprendizado,
+            entretenimento e desenvolvimento pessoal.
+          </p>
+        </div>
+
+        <div class="coluna-rodape">
+          <h3>Institucional</h3>
+          <a href="sobre.html">Sobre nós</a>
+          <a href="suporte.html">Central de Suporte</a>
+          <a href="termos.html">Termos de uso</a>
+        </div>
+
+        <div class="coluna-rodape">
+          <h3>Categorias</h3>
+          <a href="categorias.html">Programação</a>
+          <a href="categorias.html">Tecnologia</a>
+          <a href="categorias.html">Ficção</a>
+        </div>
+
+        <div class="coluna-rodape">
+          <h3>Atendimento</h3>
+          <p>Email: contato@nextpage.com</p>
+          <p>Telefone: (11) 99999-9999</p>
+        </div>
+      </div>
+
+      <div class="rodape-final">
+        © 2026 NextPage Livraria - Todos os direitos reservados.
+      </div>
+    </div>
+  </footer>
+  <script src="js/utils.js"></script>
+  
+  <script src="js/carrinho.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/livros.js"></script>
+  <script src="js/detalhes.js"></script>
+  <script src="js/pesquisa.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

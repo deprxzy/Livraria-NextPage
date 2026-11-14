@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedido Confirmado | NextPage</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pedido-confirmado.css">
+</head>
+<body>
+    <header>
+        <div class="container barra-navegacao">
+            <a class="logo-livraria" href="index.html">
+                Next<span>Page</span>
+            </a>
+
+            <div class="caixa-pesquisa">
+                <input type="search" id="campo-pesquisa" placeholder="Pesquise livros, autores e categorias..." aria-label="Pesquisar livros" autocomplete="off">
+                <button type="button" id="btn-pesquisa">Buscar</button>
+            </div>
+
+            <button class="btn-hamburguer" id="btn-hamburguer" aria-label="Abrir menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="menu-navegacao" id="menu-navegacao">
+                <a href="index.html">Início</a>
+                <a href="livros.html">Livros</a>
+                <a href="categorias.html">Categorias</a>
+            </nav>
+
+            <div class="acoes-navbar">
+                <a href="login.html" class="link-login">Login</a>
+                <a href="carrinho.html" class="botao-carrinho">Carrinho</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container pagina-confirmacao">
+        <section class="cartao-confirmacao">
+            <div class="icone-confirmacao">✓</div>
+            <span>Pedido confirmado</span>
+            <h1>Compra realizada com sucesso!</h1>
+            <p>
+                Obrigado por comprar na NextPage! Seu pedido foi registrado
+                com sucesso e está aguardando processamento.
+                Você pode acompanhar seu andamento na área Minha Conta.
+            </p>
+
+            <div class="acoes-confirmacao">
+                <a class="botao-principal" href="livros.html">Continuar comprando</a>
+                <a class="botao-secundario-confirmacao" href="minha-conta.html#pedidos">Acompanhar pedido</a>
+            </div>
+        </section>
+
+        <section class="grade-confirmacao">
+            <div class="detalhes-pedido">
+                <div class="cabecalho-confirmacao">
+                    <span>Resumo</span>
+                    <h2>Detalhes do pedido</h2>
+                </div>
+
+                <dl>
+                    <div>
+                        <dt>Pedido</dt>
+                        <dd>Carregando informações...</dd>
+                    </div>
+                </dl>
+
+            </div>
+
+
+            <div class="linha-status">
+                <div class="status ativo">
+                    <strong>Pedido recebido</strong>
+                    <span>Seu pedido foi registrado com sucesso.</span>
+                </div>
+
+                <div class="status">
+                    <strong>Em preparação</strong>
+                    <span>Seu pedido será preparado para envio.</span>
+                </div>
+
+                <div class="status">
+                    <strong>Pedido enviado</strong>
+                    <span>O status será atualizado quando o pedido for enviado.</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="livros-confirmados">
+            <div class="cabecalho-confirmacao">
+                <span>Itens comprados</span>
+                <h2>Livros do pedido</h2>
+            </div>
+
+
+            <div class="lista-livros-confirmados">
+                <p>Carregando livros do pedido...</p>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="conteudo-rodape">
+                <div class="coluna-rodape coluna-principal">
+                    <h3>NextPage</h3>
+                    <p>
+                        Sua livraria online moderna com os melhores livros para aprendizado,
+                        entretenimento e desenvolvimento pessoal.
+                    </p>
+                </div>
+
+                <div class="coluna-rodape">
+                    <h3>Institucional</h3>
+                    <a href="sobre.html">Sobre nós</a>
+                    <a href="suporte.html">Central de Suporte</a>
+                    <a href="termos.html">Termos de uso</a>
+                </div>
+
+                <div class="coluna-rodape">
+                    <h3>Categorias</h3>
+                    <a href="categorias.html">Programação</a>
+                    <a href="categorias.html">Tecnologia</a>
+                    <a href="categorias.html">Ficção</a>
+                </div>
+
+                <div class="coluna-rodape">
+                    <h3>Atendimento</h3>
+                    <p>Email: contato@nextpage.com</p>
+                    <p>Telefone: (11) 99999-9999</p>
+                </div>
+            </div>
+
+            <div class="rodape-final">
+                © 2026 NextPage Livraria - Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+    <script src="js/utils.js"></script>
+
+    <script src="js/carrinho.js"></script>
+    <script src="js/checkout.js"></script>
+    <script src="js/livros.js"></script>
+    <script src="js/detalhes.js"></script>
+    <script src="js/pesquisa.js"></script>
+    <script src="js/auth.js"></script>
+
+    <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    if (!estaLogado()) {
+      const paginaAtual = window.location.pathname.split("/").pop() || "pedido-confirmado.html";
+
+      window.location.href = "login.html?redirect=" +
+        encodeURIComponent(paginaAtual);
+    }
+  });
+    </script>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

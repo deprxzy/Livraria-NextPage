@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Esqueci minha senha | NextPage</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+
+<body>
+
+  <header>
+    <div class="container barra-navegacao">
+
+      <a class="logo-livraria" href="index.html">
+        Next<span>Page</span>
+      </a>
+
+      <div class="caixa-pesquisa">
+        <input type="search" id="campo-pesquisa" placeholder="Pesquise livros, autores e categorias..." aria-label="Pesquisar livros" autocomplete="off">
+        <button type="button" id="btn-pesquisa">Buscar</button>
+      </div>
+
+      <button class="btn-hamburguer" id="btn-hamburguer" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="menu-navegacao" id="menu-navegacao">
+        <a href="index.html">Início</a>
+        <a href="livros.html">Livros</a>
+        <a href="categorias.html">Categorias</a>
+      </nav>
+
+      <div class="acoes-navbar">
+        <a href="login.html" class="link-login">Login</a>
+        <a href="carrinho.html" class="botao-carrinho">Carrinho</a>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="container pagina-login">
+
+    <section class="layout-acesso layout-simples">
+
+      <div class="painel-formulario" id="painel-principal">
+
+        <!-- Estado inicial: formulário de solicitação -->
+        <div id="estado-formulario">
+
+          <div class="cabecalho-formulario">
+            <span>Área do cliente</span>
+            <h2>Esqueci minha senha</h2>
+            <p>Digite o e-mail da sua conta e te mandamos as instruções pra redefinir a senha.</p>
+          </div>
+
+          <form class="formulario-acesso" id="form-esqueci-senha">
+
+            <div class="campo-formulario">
+              <label for="email-recuperacao">E-mail</label>
+              <input
+                id="email-recuperacao"
+                type="email"
+                placeholder="seuemail@exemplo.com"
+                required
+                autocomplete="email"
+                pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$"
+                title="Digite um e-mail válido, como nome@dominio.com"
+              >
+            </div>
+
+            <button type="submit" id="btn-enviar">
+              Enviar instruções
+            </button>
+
+          </form>
+
+          <div class="chamada-cadastro">
+            <p>Lembrou a senha?</p>
+            <a href="login.html">Voltar pro login</a>
+          </div>
+
+        </div>
+
+        <!-- Estado de confirmação: aparece após envio -->
+        <div id="estado-confirmacao" class="confirmacao-envio oculto">
+
+          <div class="icone-confirmacao" aria-hidden="true">✉️</div>
+
+          <div class="cabecalho-formulario">
+            <span>E-mail enviado</span>
+            <h2>Verifique sua caixa de entrada</h2>
+            <p id="texto-confirmacao">
+              Enviamos as instruções pra redefinir sua senha. Verifique sua caixa de entrada e também a pasta de spam.
+            </p>
+          </div>
+
+          <div class="acoes-confirmacao">
+            <button type="button" class="botao-reenviar" id="btn-reenviar">
+              Não recebi o e-mail
+            </button>
+            <a href="login.html" class="botao-voltar-login">Voltar pro login</a>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+
+      <div class="conteudo-rodape">
+
+        <div class="coluna-rodape coluna-principal">
+          <h3>NextPage</h3>
+          <p>
+            Sua livraria online moderna com os melhores livros para aprendizado,
+            entretenimento e desenvolvimento pessoal.
+          </p>
+        </div>
+
+        <div class="coluna-rodape">
+          <h3>Institucional</h3>
+          <a href="sobre.html">Sobre nós</a>
+          <a href="suporte.html">Central de Suporte</a>
+          <a href="termos.html">Termos de uso</a>
+        </div>
+
+        <div class="coluna-rodape">
+          <h3>Categorias</h3>
+          <a href="categorias.html">Programação</a>
+          <a href="categorias.html">Tecnologia</a>
+          <a href="categorias.html">Ficção</a>
+        </div>
+
+        <div class="coluna-rodape">
+          <h3>Atendimento</h3>
+          <p>Email: contato@nextpage.com</p>
+          <p>Telefone: (11) 99999-9999</p>
+        </div>
+
+      </div>
+
+      <div class="rodape-final">
+        © 2026 NextPage Livraria - Todos os direitos reservados.
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+  <script src="js/utils.js"></script>
+  
+  <script src="js/carrinho.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/livros.js"></script>
+  <script src="js/detalhes.js"></script>
+  <script src="js/pesquisa.js"></script>
+  <script src="js/esqueci-senha.js"></script>
+  <script src="js/main.js"></script>
+</html>

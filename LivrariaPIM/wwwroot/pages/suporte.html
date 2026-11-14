@@ -1,0 +1,227 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Central de Suporte | NextPage</title>
+
+    <style>
+        /* Estilos exclusivos da Central de Suporte */
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            min-height: 60vh;
+        }
+
+        .painel {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 28px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+        }
+
+            .painel h2 {
+                margin-top: 0;
+                margin-bottom: 20px;
+                font-size: 24px;
+            }
+
+        #form-chamado label {
+            display: block;
+            font-weight: 600;
+            margin: 16px 0 8px;
+        }
+
+        #form-chamado input,
+        #form-chamado select,
+        #form-chamado textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font: inherit;
+            box-sizing: border-box;
+        }
+
+        #form-chamado textarea {
+            resize: vertical;
+        }
+
+        #btn-enviar {
+            margin-top: 20px;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            background: #252525;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+            #btn-enviar:hover {
+                background: #444;
+            }
+
+            #btn-enviar:disabled {
+                opacity: 0.6;
+                cursor: wait;
+            }
+
+        .chamado {
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 16px;
+            background: #fafafa;
+        }
+
+            .chamado h3 {
+                margin-top: 0;
+            }
+
+        .resposta {
+            background: #eef5ee;
+            border-left: 4px solid #4b8b58;
+            padding: 16px;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+
+        .mensagem {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        #aviso {
+            margin-top: 15px;
+            font-weight: 500;
+        }
+
+        @media (max-width: 600px) {
+            main {
+                margin: 24px auto;
+            }
+
+            .painel {
+                padding: 18px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container barra-navegacao">
+            <a class="logo-livraria" href="index.html">
+                Next<span>Page</span>
+            </a>
+
+            <button class="btn-hamburguer" id="btn-hamburguer"
+                    aria-label="Abrir menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="menu-navegacao" id="menu-navegacao">
+                <a href="index.html">Início</a>
+                <a href="livros.html">Livros</a>
+                <a href="categorias.html">Categorias</a>
+                <a href="suporte.html">Suporte</a>
+            </nav>
+
+            <div class="acoes-navbar">
+                <a href="login.html" class="link-login">Login</a>
+                <a href="carrinho.html" class="botao-carrinho">Carrinho</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="painel">
+            <h2>Abrir um chamado</h2>
+
+            <form id="form-chamado">
+                <label for="titulo">Assunto</label>
+                <input id="titulo" maxlength="200" required>
+
+                <label for="categoria">Categoria</label>
+                <select id="categoria" required>
+                    <option value="">Selecione uma categoria</option>
+                    <option value="Entrega">Entrega</option>
+                    <option value="Pagamento">Pagamento</option>
+                    <option value="Pedido">Pedido</option>
+                    <option value="Produto">Produto</option>
+                    <option value="Outros">Outros</option>
+                </select>
+
+                <label for="mensagem">Descreva sua solicitação</label>
+                <textarea id="mensagem" rows="5" required></textarea>
+
+                <button type="submit" id="btn-enviar">
+                    Enviar chamado
+                </button>
+            </form>
+
+            <p id="aviso" role="status"></p>
+        </section>
+
+        <section class="painel">
+            <h2>Meus chamados</h2>
+            <div id="lista-chamados">Carregando chamados...</div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="conteudo-rodape">
+                <div class="coluna-rodape coluna-principal">
+                    <h3>NextPage</h3>
+                    <p>
+                        Sua livraria online moderna com os melhores livros
+                        para aprendizado, entretenimento e desenvolvimento pessoal.
+                    </p>
+                </div>
+
+                <div class="coluna-rodape">
+                    <h3>Institucional</h3>
+                    <a href="sobre.html">Sobre nós</a>
+                    <a href="suporte.html">Central de Suporte</a>
+                    <a href="termos.html">Termos de uso</a>
+                </div>
+
+                <div class="coluna-rodape">
+                    <h3>Categorias</h3>
+                    <a href="categorias.html">Programação</a>
+                    <a href="categorias.html">Tecnologia</a>
+                    <a href="categorias.html">Ficção</a>
+                </div>
+
+                <div class="coluna-rodape">
+                    <h3>Atendimento</h3>
+                    <a href="suporte.html">Central de Suporte</a>
+                    <p>Email: contato@nextpage.com</p>
+                    <p>Telefone: (11) 99999-9999</p>
+                </div>
+            </div>
+
+            <div class="rodape-final">
+                © 2026 NextPage Livraria - Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/suporte.js"></script>
+</body>
+</html>

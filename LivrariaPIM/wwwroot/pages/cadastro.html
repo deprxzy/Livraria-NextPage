@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro | NextPage</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+
+<body>
+
+  <header>
+    <div class="container barra-navegacao">
+
+      <a class="logo-livraria" href="index.html">
+        Next<span>Page</span>
+      </a>
+
+      <div class="caixa-pesquisa">
+        <input type="search" id="campo-pesquisa" placeholder="Pesquise livros, autores e categorias..." aria-label="Pesquisar livros" autocomplete="off">
+        <button type="button" id="btn-pesquisa">Buscar</button>
+      </div>
+
+      <button class="btn-hamburguer" id="btn-hamburguer" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="menu-navegacao" id="menu-navegacao">
+        <a href="index.html">Início</a>
+        <a href="livros.html">Livros</a>
+        <a href="categorias.html">Categorias</a>
+      </nav>
+
+      <div class="acoes-navbar">
+        <a href="login.html" class="link-login">Login</a>
+        <a href="carrinho.html" class="botao-carrinho">Carrinho</a>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="container pagina-login">
+
+    <section class="layout-acesso layout-simples layout-cadastro-simples">
+
+      <div class="painel-formulario painel-formulario-grande">
+
+        <div class="cabecalho-formulario">
+          <span>Novo cliente</span>
+          <h2>Dados da conta</h2>
+          <p>Preencha os campos abaixo para criar seu acesso à NextPage.</p>
+        </div>
+
+        <form class="formulario-acesso">
+
+          <div class="grade-campos">
+            <div class="campo-formulario">
+              <label for="nome-cadastro">Nome</label>
+              <input id="nome-cadastro" type="text" placeholder="Seu nome" required autocomplete="given-name">
+            </div>
+
+            <div class="campo-formulario">
+              <label for="sobrenome-cadastro">Sobrenome</label>
+              <input id="sobrenome-cadastro" type="text" placeholder="Seu sobrenome" required autocomplete="family-name">
+            </div>
+          </div>
+
+          <div class="campo-formulario">
+            <label for="email-cadastro">E-mail</label>
+            <input id="email-cadastro" type="email" placeholder="seuemail@exemplo.com" required autocomplete="email" pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$" title="Digite um e-mail válido, como nome@dominio.com">
+          </div>
+
+          <div class="grade-campos">
+            <div class="campo-formulario">
+              <label for="telefone-cadastro">Telefone</label>
+              <input id="telefone-cadastro" type="tel" placeholder="11999999999" required autocomplete="tel" inputmode="numeric" minlength="11" maxlength="11" pattern="[0-9]{11}" title="Digite DDD + 9 dígitos do celular, apenas números">
+            </div>
+
+            <div class="campo-formulario">
+              <label for="cpf-cadastro">CPF</label>
+              <input id="cpf-cadastro" type="text" placeholder="000.000.000-00" required inputmode="numeric" minlength="14" maxlength="14" pattern="[0-9]{3}\.[0-9]{3}\.[0-9]{3}-[0-9]{2}" title="Digite um CPF válido no formato 000.000.000-00">
+            </div>
+          </div>
+
+          <div class="grade-campos">
+            <div class="campo-formulario">
+              <label for="senha-cadastro">Senha</label>
+              <input id="senha-cadastro" type="password" placeholder="Crie uma senha" required autocomplete="new-password" minlength="6">
+            </div>
+
+            <div class="campo-formulario">
+              <label for="confirmar-senha">Confirmar senha</label>
+              <input id="confirmar-senha" type="password" placeholder="Repita a senha" required autocomplete="new-password" minlength="6">
+            </div>
+          </div>
+
+          <label class="termos-cadastro">
+            <input type="checkbox">
+            <span>Aceito receber novidades, ofertas e recomendações da NextPage.</span>
+          </label>
+
+          <button type="submit">Criar minha conta</button>
+
+        </form>
+
+        <div class="chamada-cadastro">
+          <p>Já tem cadastro?</p>
+          <a href="login.html">Entrar na minha conta</a>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+
+      <div class="conteudo-rodape">
+
+        <div class="coluna-rodape coluna-principal">
+          <h3>NextPage</h3>
+          <p>
+            Sua livraria online moderna com os melhores livros para aprendizado,
+            entretenimento e desenvolvimento pessoal.
+          </p>
+        </div>
+
+        <div class="coluna-rodape">
+          <h3>Institucional</h3>
+          <a href="sobre.html">Sobre nós</a>
+          <a href="suporte.html">Central de Suporte</a>
+          <a href="termos.html">Termos de uso</a>
+        </div>
+
+        <div class="coluna-rodape">
+          <h3>Categorias</h3>
+          <a href="categorias.html">Programação</a>
+          <a href="categorias.html">Tecnologia</a>
+          <a href="categorias.html">Ficção</a>
+        </div>
+
+        <div class="coluna-rodape">
+          <h3>Atendimento</h3>
+          <p>Email: contato@nextpage.com</p>
+          <p>Telefone: (11) 99999-9999</p>
+        </div>
+
+      </div>
+
+      <div class="rodape-final">
+        © 2026 NextPage Livraria - Todos os direitos reservados.
+      </div>
+
+    </div>
+  </footer>
+  <script src="js/utils.js"></script>
+  
+  <script src="js/carrinho.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/livros.js"></script>
+  <script src="js/detalhes.js"></script>
+  <script src="js/pesquisa.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/login-page.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>

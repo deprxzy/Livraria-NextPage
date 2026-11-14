@@ -1,0 +1,311 @@
+.pagina-ativa {
+  color: var(--azul-claro);
+}
+
+.pagina-login {
+  display: flex;
+  justify-content: center;
+  padding-top: 48px;
+}
+
+.layout-acesso {
+  width: 100%;
+}
+
+.layout-simples {
+  display: flex;
+  justify-content: center;
+}
+
+.painel-formulario {
+  width: 100%;
+  max-width: 460px;
+  padding: 32px;
+  border: 1px solid var(--borda);
+  border-radius: 18px;
+  background-color: var(--branco);
+  box-shadow: var(--sombra);
+}
+
+.painel-formulario-grande {
+  max-width: 680px;
+}
+
+.cabecalho-formulario {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.cabecalho-formulario span {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--azul);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.cabecalho-formulario h2 {
+  color: var(--azul-escuro);
+  font-size: 1.8rem;
+  line-height: 1.2;
+}
+
+.cabecalho-formulario p {
+  margin-top: 8px;
+  color: var(--texto-suave);
+  line-height: 1.6;
+}
+
+.formulario-acesso {
+  display: grid;
+  gap: 16px;
+}
+
+.grade-campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.campo-formulario label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--azul-escuro);
+  font-weight: 800;
+}
+
+.campo-formulario input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  background-color: #f8fafc;
+  color: var(--texto);
+  outline: 0;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.campo-formulario input::placeholder {
+  color: #94a3b8;
+}
+
+.campo-formulario input:focus {
+  border-color: var(--azul);
+  background-color: var(--branco);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+.linha-opcoes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  color: var(--texto-suave);
+  font-size: 0.93rem;
+  font-weight: 700;
+}
+
+.linha-opcoes a,
+.chamada-cadastro a {
+  color: var(--azul);
+  font-weight: 800;
+}
+
+.linha-opcoes a:hover,
+.chamada-cadastro a:hover {
+  color: #1d4ed8;
+}
+
+.lembrar-acesso,
+.termos-cadastro {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: var(--texto-suave);
+  font-size: 0.93rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.lembrar-acesso input,
+.termos-cadastro input {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  accent-color: var(--azul);
+}
+
+.formulario-acesso button {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background-color: var(--azul);
+  color: var(--branco);
+  font-weight: 800;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.formulario-acesso button:hover {
+  transform: translateY(-3px);
+  background-color: #1d4ed8;
+}
+
+.chamada-cadastro {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--borda);
+  text-align: center;
+}
+
+.chamada-cadastro p {
+  margin-bottom: 8px;
+  color: var(--texto-suave);
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .pagina-login {
+    padding-top: 32px;
+  }
+
+  .painel-formulario,
+  .painel-formulario-grande {
+    max-width: 100%;
+    padding: 24px;
+    border-radius: 16px;
+  }
+
+  .grade-campos {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .linha-opcoes {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* ── Esqueci minha senha ─────────────────────────────────────────── */
+
+.confirmacao-envio {
+  text-align: center;
+}
+
+.icone-confirmacao {
+  font-size: 3rem;
+  margin-bottom: 16px;
+}
+
+.acoes-confirmacao {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.botao-voltar-login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background-color: var(--azul);
+  color: var(--branco);
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.botao-voltar-login:hover {
+  transform: translateY(-3px);
+  background-color: #1d4ed8;
+}
+
+.botao-reenviar {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  background-color: transparent;
+  color: var(--texto-suave);
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.botao-reenviar:hover {
+  border-color: var(--azul);
+  color: var(--azul);
+}
+
+/* ── Aviso inline da página esqueci-senha ────────────────────────── */
+
+.aviso-senha-inline {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border-left: 4px solid;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.5;
+  animation: aviso-entrada 0.25s ease;
+}
+
+/* Variante info — azul */
+.aviso-senha--info {
+  background-color: #eff6ff;
+  border-left-color: #2563eb;
+  color: #1e40af;
+}
+
+/* Variante aviso — amarelo/âmbar */
+.aviso-senha--aviso {
+  background-color: #fffbeb;
+  border-left-color: #d97706;
+  color: #92400e;
+}
+
+.aviso-senha-icone {
+  flex-shrink: 0;
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+
+@keyframes aviso-entrada {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ── Mobile refinements ─────────────────────────────────────────── */
+
+@media (max-width: 480px) {
+  .pagina-login { padding-top: 20px; padding-bottom: 40px; }
+
+  .painel-formulario,
+  .painel-formulario-grande {
+    padding: 22px 18px;
+    border-radius: 14px;
+  }
+
+  .cabecalho-formulario h2 { font-size: 1.4rem; }
+
+  .campo-formulario input {
+    padding: 12px 14px;
+    font-size: 0.95rem;
+  }
+
+  .acoes-confirmacao { gap: 10px; }
+
+  .icone-confirmacao { font-size: 2.4rem; }
+}

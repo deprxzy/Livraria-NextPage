@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextPage Livraria</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/livros.css">
+</head>
+<body>
+    <header>
+        <div class="container barra-navegacao">
+            <a class="logo-livraria" href="index.html">
+                Next<span>Page</span>
+            </a>
+
+            <div class="caixa-pesquisa">
+                <input type="search" id="campo-pesquisa" placeholder="Pesquise livros, autores e categorias..." aria-label="Pesquisar livros" autocomplete="off">
+                <button type="button" id="btn-pesquisa">Buscar</button>
+            </div>
+
+            <button class="btn-hamburguer" id="btn-hamburguer" aria-label="Abrir menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="menu-navegacao" id="menu-navegacao">
+                <a href="index.html">Início</a>
+                <a href="livros.html">Livros</a>
+                <a href="categorias.html">Categorias</a>
+                <a href="suporte.html">Suporte</a>
+            </nav>
+
+            <div class="acoes-navbar">
+                <a href="login.html" class="link-login">Login</a>
+                <a href="carrinho.html" class="botao-carrinho">Carrinho</a>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="banner-principal">
+            <div class="texto-banner">
+                <span class="etiqueta-banner">Livraria online</span>
+                <h1>Descubra mundos através da leitura</h1>
+
+                <p>
+                    Explore milhares de livros de tecnologia, ficção, negócios, romance e muito mais.
+                    Sua próxima leitura começa aqui.
+                </p>
+
+                <a class="botao-banner" href="livros.html">Explorar livros</a>
+            </div>
+
+            <div class="imagem-banner">
+                <img src="assets/img/banner.jpg" alt="Livros em destaque na NextPage">
+            </div>
+        </section>
+
+        <section id="livros">
+            <div class="titulo-secao">
+                <div>
+                    <span>Mais procurados</span>
+                    <h2>Livros em destaque</h2>
+                </div>
+
+                <a href="livros.html">Ver todos</a>
+            </div>
+
+            <div class="grade-livros catalogo-livros" id="livros-destaque">
+                <p class="estado-vazio">Carregando livros em destaque...</p>
+            </div>
+        </section>
+
+        <section id="categorias">
+            <div class="titulo-secao">
+                <div>
+                    <span>Explore por tema</span>
+                    <h2>Categorias</h2>
+                </div>
+            </div>
+
+            <div class="lista-categorias">
+                <a class="card-categoria" href="categorias.html">
+                    <h3>Programação</h3>
+                </a>
+
+                <a class="card-categoria" href="categorias.html">
+                    <h3>Ficção</h3>
+                </a>
+
+                <a class="card-categoria" href="categorias.html">
+                    <h3>Tecnologia</h3>
+                </a>
+
+                <a class="card-categoria" href="categorias.html">
+                    <h3>Negócios</h3>
+                </a>
+
+                <a class="card-categoria" href="categorias.html">
+                    <h3>Romance</h3>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="conteudo-rodape">
+                <div class="coluna-rodape coluna-principal">
+                    <h3>NextPage</h3>
+
+                    <p>
+                        Sua livraria online moderna com os melhores livros para aprendizado,
+                        entretenimento e desenvolvimento pessoal.
+                    </p>
+                </div>
+
+                <div class="coluna-rodape">
+                    <h3>Atendimento</h3>
+                    <a href="suporte.html">Central de Suporte</a>
+                    <p>Email: contato@nextpage.com</p>
+                    <p>Telefone: (11) 99999-9999</p>
+                </div>
+
+                <div class="coluna-rodape">
+                    <h3>Categorias</h3>
+                    <a href="categorias.html">Programação</a>
+                    <a href="categorias.html">Tecnologia</a>
+                    <a href="categorias.html">Ficção</a>
+                </div>
+
+                <div class="coluna-rodape">
+                    <h3>Atendimento</h3>
+                    <p>Email: contato@nextpage.com</p>
+                    <p>Telefone: (11) 99999-9999</p>
+                </div>
+            </div>
+
+            <div class="rodape-final">
+                © 2026 NextPage Livraria - Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+    <script src="js/utils.js"></script>
+    
+    <script src="js/carrinho.js"></script>
+    <script src="js/checkout.js"></script>
+    <script src="js/livros.js"></script>
+    <script src="js/detalhes.js"></script>
+    <script src="js/pesquisa.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/inicio.js"></script>
+</body>
+</html>
