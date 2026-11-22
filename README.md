@@ -200,3 +200,7 @@ Data/Scripts/DescricoesLivros.sql preenche as descrições dos quatro livros de 
 POST /api/Pedido/{id}/cancelar exige perfil Cliente e valida a propriedade do pedido. Apenas Pendente e Em preparação permitem cancelamento. Enviado/Entregue retornam 409; pedido de outro cliente retorna 404. Pedidos já cancelados retornam sucesso sem repetir a devolução de estoque. Pedido, pagamentos vinculados e estoque são atualizados na mesma transação, com bloqueio do pedido para serializar solicitações concorrentes.
 
 PATCH /api/Pedido/{id}/status, usado por funcionários, utiliza a mesma regra ao escolher Cancelado e impede reabrir um pedido cancelado. Não existe integração de estorno real. Os testes Mobile cobrem cancelamento simultâneo, isolamento entre contas, estados permitidos e estoque.
+
+## Livro fictício para demonstração
+
+A Biblioteca das Estrelas — Livro de Teste foi cadastrado pelo formulário do painel administrativo local, com capa original, descrição, preço de R$ 24,90 e estoque inicial de 10. Data/Scripts/LivroFicticio.sql é um script opcional para reproduzir o exemplo em outro banco que já possua o gênero Literatura. Não modifica um registro já existente. A aplicação não executa esse script automaticamente.
