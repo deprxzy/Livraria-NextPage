@@ -1,4 +1,4 @@
-﻿
+
 using System.Collections.Generic;
 
 namespace LivrariaPIM.DTOs
@@ -8,6 +8,8 @@ namespace LivrariaPIM.DTOs
         public List<ItemCompraDTO> Itens { get; set; } = new();
 
         public string TipoEntrega { get; set; } = "padrao";
+        public string? Origem { get; set; }
+        public CheckoutPedidoDTO? Checkout { get; set; }
     }
 
     public class ItemCompraDTO

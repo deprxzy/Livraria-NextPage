@@ -1,4 +1,4 @@
-﻿
+
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace LivrariaPIM.Models
@@ -27,5 +27,8 @@ namespace LivrariaPIM.Models
 
         // Valor final do pedido, incluindo o frete
         public decimal Total { get; set; } = 0m;
+
+        // Apenas entrega e metadados do pagamento simulado; nunca número completo ou CVV.
+        public string? DadosCheckoutJson { get; set; }
     }
 }

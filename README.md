@@ -103,20 +103,19 @@ A chave gerada é local para desenvolvimento. Mantenha essa configuração no te
 
 ### 2. Preparar o banco
 
-Esta versão não inclui script SQL, migrations, criação automática das tabelas nem carga inicial. Se o banco já foi preparado com o script do grupo, utilize essa instância e confirme a conexão.
+O ambiente local passa a incluir uma migration inicial em `LivrariaPIM/Migrations`. A API não aplica migrations automaticamente ao iniciar. Se o banco já foi preparado com o script do grupo, utilize essa instância e confirme a conexão.
 
-Como alternativa para um **banco novo**, é possível gerar migrations a partir dos models. Com as variáveis acima configuradas, execute na raiz do repositório:
+Para um **banco novo**, aplique as migrations versionadas. Não gere outra migration inicial. Com as variáveis acima configuradas, execute na raiz do repositório:
 
 ```powershell
 dotnet restore .\LivrariaPIM\LivrariaPIM.csproj
 dotnet tool install --global dotnet-ef --version 10.0.5
-dotnet ef migrations add Inicial --project .\LivrariaPIM\LivrariaPIM.csproj
 dotnet ef database update --project .\LivrariaPIM\LivrariaPIM.csproj
 ```
 
 Se `dotnet-ef` já estiver instalado, utilize uma versão compatível com o EF Core 10 do projeto. As migrations geradas devem ser revisadas e versionadas caso essa seja a estratégia adotada pelo grupo. Aplique essa alternativa apenas ao banco novo; um banco existente criado por script não possui necessariamente o histórico de migrations correspondente.
 
-O catálogo depende de dados cadastrados. O primeiro funcionário ativo também precisa ser provisionado no banco com uma senha no formato aceito por `HashHelper`: o endpoint de cadastro de funcionários exige autenticação de um funcionário existente. Não há uma conta administrativa inicial criada automaticamente.
+O catálogo depende de dados cadastrados. O primeiro funcionário ativo também precisa ser provisionado no banco com uma senha no formato aceito por `HashHelper`: o endpoint de cadastro de funcionários exige autenticação de um funcionário existente. A API não cria contas automaticamente. O preparador local `.tools/DatabaseSetup`, na pasta pai, provisiona contas e livros de desenvolvimento de forma idempotente; as credenciais ficam em `.local/acessos.txt`, fora dos repositórios.
 
 ### 3. Iniciar a aplicação
 
@@ -169,7 +168,7 @@ O NextPage Mobile consulta `GET /api/Livros` e utiliza os caminhos das capas ser
 - A página de recuperação de senha simula a confirmação de envio de e-mail; não há fluxo de recuperação implementado na API.
 - Favoritos, histórico e carrinho usam armazenamento do navegador, sem sincronização entre dispositivos.
 - As permissões variam por controller. `Genero` e `ItemPedido` não declaram autenticação; `Dashboard` e `Pagamento` exigem login, mas não restringem o perfil. A versão acadêmica precisa de revisão antes de disponibilização pública.
-- Não foram encontrados projetos de testes automatizados, pipeline de CI/CD ou configuração de implantação nas pastas analisadas.
+- Os testes de integração estão no repositório irmão NextPage.Mobile/Tests. Não há pipeline de CI/CD ou configuração de implantação nas pastas analisadas.
 
 ## Referência de configuração
 
@@ -178,3 +177,26 @@ O NextPage Mobile consulta `GET /api/Livros` e utiliza os caminhos das capas ser
 ## Contexto acadêmico
 
 Projeto NextPage desenvolvido para o PIM. Este README descreve o código fornecido; exemplos de configuração precisam ser adaptados ao computador de quem executar.
+
+## Ambiente deste computador
+
+O SDK é selecionado por global.json. A chave JWT local foi configurada com User Secrets e não está no Git. Use Iniciar-API.cmd na pasta pai para iniciar o perfil HTTP. Não há redirecionamento HTTP para HTTPS em Development; outros ambientes mantêm o redirecionamento.
+
+## Integração atualizada com o Mobile
+
+O aplicativo Android inclui autenticação, perfil, carrinho, finalização, pedidos, chamados e avaliações. A consulta MeusPedidos retorna TipoEntrega, Frete e o Total registrado, incluindo frete, para manter os valores iguais à confirmação da compra. Os testes reproduzíveis estão em NextPage.Mobile/Tests no repositório do aplicativo.
+
+## Endereço e pagamento do checkout mobile
+
+A migration CheckoutEntregaPagamento adiciona Pedido.DadosCheckoutJson, uma coluna opcional que preserva os pedidos antigos. Em outra instalação, aplique as migrations com dotnet ef database update antes de executar o novo mobile. O banco local deste computador já está atualizado.
+
+POST /api/Pedido/finalizar aceita Origem e Checkout. Origem=mobile exige dados válidos de destinatário, endereço e método de pagamento. O JSON armazenado guarda somente metadados de pagamento (últimos quatro dígitos e parcelas, quando cartão), sem número completo ou CVV. GET /api/Pedido/meus retorna Checkout junto ao pedido. Pedidos antigos podem retornar Checkout nulo.
+
+Data/Scripts/DescricoesLivros.sql preenche as descrições dos quatro livros de exemplo, preservando descrições personalizadas. O script já foi aplicado no banco local. As modalidades cartão, Pix e boleto são simulações acadêmicas, sem cobrança real.
+
+
+## Cancelamento de pedidos
+
+POST /api/Pedido/{id}/cancelar exige perfil Cliente e valida a propriedade do pedido. Apenas Pendente e Em preparação permitem cancelamento. Enviado/Entregue retornam 409; pedido de outro cliente retorna 404. Pedidos já cancelados retornam sucesso sem repetir a devolução de estoque. Pedido, pagamentos vinculados e estoque são atualizados na mesma transação, com bloqueio do pedido para serializar solicitações concorrentes.
+
+PATCH /api/Pedido/{id}/status, usado por funcionários, utiliza a mesma regra ao escolher Cancelado e impede reabrir um pedido cancelado. Não existe integração de estorno real. Os testes Mobile cobrem cancelamento simultâneo, isolamento entre contas, estados permitidos e estoque.

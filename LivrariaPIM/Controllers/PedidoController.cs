@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using LivrariaPIM.Data;
 using LivrariaPIM.Models;
 using Microsoft.AspNetCore.Authorization;
@@ -44,6 +44,9 @@ namespace LivrariaPIM.Controllers
                     p.Id,
                     p.Data,
                     p.Status,
+                    p.TipoEntrega,
+                    p.Frete,
+                    CheckoutJson = p.DadosCheckoutJson,
 
                     Itens = p.Itens!.Select(i => new
                     {
@@ -58,12 +61,15 @@ namespace LivrariaPIM.Controllers
                         Subtotal = i.Quantidade * i.PrecoUnitario
                     }).ToList(),
 
-                    Total = p.Itens!.Sum(i =>
-                        i.Quantidade * i.PrecoUnitario)
+                    Total = p.Total
                 })
                 .ToList();
 
-            return Ok(pedidos);
+            return Ok(pedidos.Select(p => new
+            {
+                p.Id, p.Data, p.Status, p.TipoEntrega, p.Frete, p.Total, p.Itens,
+                Checkout = PedidoCheckoutStorage.Read(p.CheckoutJson)
+            }));
         }
         // GET TODOS
         [HttpGet]
@@ -257,6 +263,13 @@ namespace LivrariaPIM.Controllers
             if (dados.Itens.GroupBy(i => i.LivroId).Any(g => g.Count() > 1))
                 return BadRequest(new { mensagem = "Existem livros duplicados no pedido." });
 
+            if (string.Equals(dados.Origem, "mobile", StringComparison.OrdinalIgnoreCase) && dados.Checkout == null)
+                return BadRequest(new { mensagem = "Preencha os dados de entrega e pagamento antes de confirmar." });
+            if (dados.Checkout is { } checkout)
+            {
+                var error = checkout.ValidateAndNormalize();
+                if (error != null) return BadRequest(new { mensagem = error });
+            }
             // Transação com isolamento para proteger o estoque
             await using var transacao = await _context.Database
                 .BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
@@ -269,6 +282,7 @@ namespace LivrariaPIM.Controllers
                     FuncionarioId = null,
                     Data = DateTime.Now,
                     Status = "Pendente",
+                    DadosCheckoutJson = dados.Checkout == null ? null : PedidoCheckoutStorage.Write(dados.Checkout),
                     Itens = new List<ItemPedido>()
                 };
 
@@ -337,7 +351,8 @@ namespace LivrariaPIM.Controllers
                     status = pedido.Status,
                     tipoEntrega = tipoEntrega,
                     frete = frete,
-                    total = total
+                    total = total,
+                    checkout = dados.Checkout
                 });
 
             }
@@ -352,52 +367,60 @@ namespace LivrariaPIM.Controllers
             }
 
         }
+        [HttpPost("{id}/cancelar")]
+        [Authorize(Roles = "Cliente")]
+        public Task<IActionResult> Cancelar(int id)
+        {
+            if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var clienteId))
+                return Task.FromResult<IActionResult>(Unauthorized(new { mensagem = "Cliente não identificado." }));
+            return CancelarPedidoAsync(id, clienteId);
+        }
+
+        private async Task<IActionResult> CancelarPedidoAsync(int id, int? clienteId)
+        {
+            await using var transaction = await _context.Database.BeginTransactionAsync();
+            var pedido = await _context.Pedidos.FromSqlInterpolated(
+                $"SELECT * FROM dbo.Pedido WITH (UPDLOCK, HOLDLOCK) WHERE Id = {id}").SingleOrDefaultAsync();
+            if (pedido == null || (clienteId.HasValue && pedido.ClienteId != clienteId.Value))
+                return NotFound(new { mensagem = "Pedido não encontrado." });
+            if (pedido.Status == "Cancelado")
+                return Ok(new { mensagem = "Este pedido já está cancelado.", pedido.Id, pedido.Status });
+            if (pedido.Status != "Pendente" && pedido.Status != "Em preparação")
+                return Conflict(new { mensagem = "O pedido já foi enviado ou entregue. Entre em contato pelo suporte." });
+            var itens = await _context.ItemPedidos.Where(i => i.PedidoId == id).ToListAsync();
+            foreach (var item in itens.GroupBy(i => i.LivroId).OrderBy(g => g.Key))
+            {
+                var quantidade = item.Sum(i => i.Quantidade);
+                await _context.Livros.Where(l => l.Id == item.Key).ExecuteUpdateAsync(
+                    setters => setters.SetProperty(l => l.Estoque, l => l.Estoque + quantidade));
+            }
+            var pagamentos = await _context.Pagamentos.Where(p => p.PedidoId == id).ToListAsync();
+            foreach (var pagamento in pagamentos) pagamento.Status = "Cancelado";
+            pedido.Status = "Cancelado";
+            await _context.SaveChangesAsync();
+            await transaction.CommitAsync();
+            return Ok(new { mensagem = "Pedido cancelado. Os itens foram devolvidos ao estoque.", pedido.Id, pedido.Status });
+        }
+
         [HttpPatch("{id}/status")]
         [Authorize(Roles = "Funcionario")]
-        public IActionResult AtualizarStatus(
-            int id,
-            AtualizarStatusPedidoDTO dados)
-            {
-                var pedido = _context.Pedidos.Find(id);
-
-                if (pedido == null)
-                {
-                    return NotFound(new
-                    {
-                        mensagem = "Pedido não encontrado."
-                    });
-                }
-
-                var statusPermitidos = new[]
-                {
-                    "Pendente",
-                    "Em preparação",
-                    "Enviado",
-                    "Entregue",
-                    "Cancelado"
-                };
-
+        public async Task<IActionResult> AtualizarStatus(int id, AtualizarStatusPedidoDTO dados)
+        {
             var novoStatus = dados.Status?.Trim();
-
-            if (string.IsNullOrWhiteSpace(novoStatus) ||
-                !statusPermitidos.Contains(novoStatus))
-            {
-                return BadRequest(new
-                {
-                    mensagem = "Status inválido."
-                });
-            }
-
+            var permitidos = new[] { "Pendente", "Em preparação", "Enviado", "Entregue", "Cancelado" };
+            if (string.IsNullOrWhiteSpace(novoStatus) || !permitidos.Contains(novoStatus))
+                return BadRequest(new { mensagem = "Status inválido." });
+            if (novoStatus == "Cancelado") return await CancelarPedidoAsync(id, null);
+            await using var transaction = await _context.Database.BeginTransactionAsync();
+            var pedido = await _context.Pedidos.FromSqlInterpolated(
+                $"SELECT * FROM dbo.Pedido WITH (UPDLOCK, HOLDLOCK) WHERE Id = {id}").SingleOrDefaultAsync();
+            if (pedido == null) return NotFound(new { mensagem = "Pedido não encontrado." });
+            if (pedido.Status == "Cancelado")
+                return Conflict(new { mensagem = "Um pedido cancelado não pode ser reaberto. Crie um novo pedido." });
             pedido.Status = novoStatus;
-
-            _context.SaveChanges();
-
-            return Ok(new
-            {
-                mensagem = "Status atualizado com sucesso.",
-                pedido.Id,
-                pedido.Status
-            });
+            await _context.SaveChangesAsync();
+            await transaction.CommitAsync();
+            return Ok(new { mensagem = "Status atualizado com sucesso.", pedido.Id, pedido.Status });
         }
 
         // GET: api/Pedido/mais-vendidos
