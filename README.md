@@ -223,3 +223,10 @@ Roteiro sugerido para demonstrar:
 O checkout Web salva endereço e metadados de pagamento no mesmo formato do Mobile, sem guardar número completo do cartão ou CVV. O painel e o histórico exibem o total registrado com frete. As modalidades de pagamento continuam demonstrativas, sem cobrança real. Não há cupons ativos nem envio de e-mail de recuperação; as respectivas telas informam essas condições.
 
 O catálogo trata livros inexistentes, capas ausentes e falhas de carregamento. Carrinho e confirmação tratam armazenamento antigo/corrompido; a confirmação vazia não apresenta um pedido fictício. A troca de cliente e o logout removem os dados privados da sessão anterior. As páginas públicas e o painel foram conferidos também em largura de 390 pixels.
+
+
+## Mais livros para demonstração — 01/12/2026
+
+Orgulho e Preconceito (Jane Austen), O Hobbit (J. R. R. Tolkien), Python Fluente (Luciano Ramalho) e O Programador Pragmático (Andrew Hunt e David Thomas) foram cadastrados pela API administrativa local, com descrição, capa já incluída no projeto, preço e estoque de demonstração. O catálogo local passou de cinco para nove livros, disponíveis no Web e no Mobile.
+
+Data/Scripts/LivrosAdicionais.sql permite reproduzir esses quatro registros em outro banco que já tenha os gêneros Literatura e Tecnologia. A execução é opcional e não modifica títulos já cadastrados nem seus estoques. Não é uma migration e não é executada automaticamente pela aplicação.
