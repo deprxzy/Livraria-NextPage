@@ -12,7 +12,7 @@ function verificarRedirectLogin() {
   // Se já está logado, redireciona para conta ou para a página de origem
   if (estaLogado()) {
     const params = new URLSearchParams(window.location.search);
-    const destino = params.get("redirect") || "minha-conta.html";
+    const destino = destinoSeguroLogin(params.get("redirect"));
     window.location.href = destino;
   }
 }
@@ -42,7 +42,7 @@ function configurarLoginForm() {
       mostrarMensagem("Login realizado com sucesso! ✓");
       setTimeout(() => {
         const params = new URLSearchParams(window.location.search);
-        const destino = params.get("redirect") || "minha-conta.html";
+        const destino = destinoSeguroLogin(params.get("redirect"));
         window.location.href = destino;
       }, 800);
     } else {

@@ -77,6 +77,9 @@ app.UseStaticFiles();
 app.UseAuthentication();
 app.UseAuthorization();
 
+app.MapGet("/", () => Results.Redirect("/pages/index.html"));
+app.MapGet("/pages", () => Results.Redirect("/pages/index.html"));
+
 app.MapControllers();
 
 app.Run();

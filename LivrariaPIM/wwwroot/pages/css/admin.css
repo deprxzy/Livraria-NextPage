@@ -160,6 +160,7 @@
 /* ── Main ──────────────────────────────────────────────────────── */
 
 .admin-main {
+  min-width: 0;
   margin-left: 240px;
   flex: 1;
   display: flex;
@@ -1098,4 +1099,13 @@
     margin-top: 6px;
     color: #64748b;
     font-size: 12px;
+}
+/* Mantém tabelas largas dentro dos cartões em telas menores. */
+.admin-card { min-width: 0; overflow-x: auto; }
+@media (max-width: 600px) {
+  .admin-header { flex-wrap: wrap; gap: 10px; }
+  .admin-header-dir { min-width: 0; flex-wrap: wrap; }
+  .admin-card-header { flex-wrap: wrap; gap: 12px; }
+  .header-acoes { flex-wrap: wrap; max-width: 100%; }
+  .admin-card-header .btn-exportar { width: auto; }
 }

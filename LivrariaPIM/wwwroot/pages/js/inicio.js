@@ -1,4 +1,4 @@
-﻿// ==========================================
+// ==========================================
 // NextPage - Livros em destaque na página inicial
 // ==========================================
 
@@ -40,7 +40,7 @@ async function carregarLivrosDestaque() {
 
             const imagem = livro.imagemUrl
                 ? "/" + livro.imagemUrl.replace(/^\/+/, "")
-                : "/assets/img/sem-capa.png";
+                : "/assets/img/sem-capa.svg";
             const categoria = livro.genero?.nome || "Livro";
 
             const preco = Number(livro.preco).toLocaleString("pt-BR", {

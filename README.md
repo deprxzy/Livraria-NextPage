@@ -165,7 +165,7 @@ O NextPage Mobile consulta `GET /api/Livros` e utiliza os caminhos das capas ser
 ## Escopo e limitações atuais
 
 - O checkout registra pedidos reais no banco, mas a escolha de cartão, Pix ou boleto é demonstrativa; não há integração com uma operadora de pagamento.
-- A página de recuperação de senha simula a confirmação de envio de e-mail; não há fluxo de recuperação implementado na API.
+- A página de recuperação de senha identifica a simulação acadêmica e informa que nenhum e-mail foi enviado; não há fluxo de recuperação implementado na API.
 - Favoritos, histórico e carrinho usam armazenamento do navegador, sem sincronização entre dispositivos.
 - As permissões variam por controller. `Genero` e `ItemPedido` não declaram autenticação; `Dashboard` e `Pagamento` exigem login, mas não restringem o perfil. A versão acadêmica precisa de revisão antes de disponibilização pública.
 - Os testes de integração estão no repositório irmão NextPage.Mobile/Tests. Não há pipeline de CI/CD ou configuração de implantação nas pastas analisadas.
@@ -204,3 +204,22 @@ PATCH /api/Pedido/{id}/status, usado por funcionários, utiliza a mesma regra ao
 ## Livro fictício para demonstração
 
 A Biblioteca das Estrelas — Livro de Teste foi cadastrado pelo formulário do painel administrativo local, com capa original, descrição, preço de R$ 24,90 e estoque inicial de 10. Data/Scripts/LivroFicticio.sql é um script opcional para reproduzir o exemplo em outro banco que já possua o gênero Literatura. Não modifica um registro já existente. A aplicação não executa esse script automaticamente.
+
+
+## Revisão do site para apresentação — 01/12/2026
+
+Abra `http://localhost:5177/` com a API iniciada. O endereço inicial redireciona para o catálogo inicial; o painel fica em `/pages/admin.html` e a documentação da API em `/swagger`.
+
+Foram verificadas as 16 páginas HTML, referências locais, imagens e erros de JavaScript. O ensaio com navegador cobriu 79 verificações de cadastro, autenticação, busca e filtros, carrinho, frete, checkout, histórico, cancelamento, perfil, senha, chamados, avaliações e administração. Os testes criaram uma conta e livros temporários, removidos ao final, com restauração do estoque utilizado.
+
+Roteiro sugerido para demonstrar:
+
+1. Entrar com um cliente, pesquisar um livro, abrir seus detalhes e adicioná-lo ao carrinho.
+2. Abrir o carrinho, calcular o frete e concluir a compra preenchendo destinatário, endereço, UF e forma de pagamento.
+3. Em Minha conta, abrir o pedido para conferir os itens, frete, endereço e pagamento; pedidos pendentes ou em preparação permitem cancelamento e devolvem o estoque.
+4. Abrir um chamado em Suporte ou Contato. No painel administrativo, responder e conferir o retorno na conta do cliente.
+5. No painel, cadastrar/editar um livro e sua capa, consultar pedidos e exportar o relatório CSV. Livros vinculados a pedidos ou avaliações não permitem exclusão; o formulário mostra o motivo.
+
+O checkout Web salva endereço e metadados de pagamento no mesmo formato do Mobile, sem guardar número completo do cartão ou CVV. O painel e o histórico exibem o total registrado com frete. As modalidades de pagamento continuam demonstrativas, sem cobrança real. Não há cupons ativos nem envio de e-mail de recuperação; as respectivas telas informam essas condições.
+
+O catálogo trata livros inexistentes, capas ausentes e falhas de carregamento. Carrinho e confirmação tratam armazenamento antigo/corrompido; a confirmação vazia não apresenta um pedido fictício. A troca de cliente e o logout removem os dados privados da sessão anterior. As páginas públicas e o painel foram conferidos também em largura de 390 pixels.

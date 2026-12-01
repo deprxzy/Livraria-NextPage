@@ -45,17 +45,17 @@ document.addEventListener("DOMContentLoaded", function () {
   // e dispara o toast verde pra deixar claro que funcionou
   function mostrarConfirmacao(email) {
     textoConfirmacao.textContent =
-      `Enviamos as instruções pra redefinir a senha para ${email}. Verifique sua caixa de entrada e também a pasta de spam.`;
+      `Demonstração para ${email}. Nenhum e-mail foi enviado. A integração de recuperação por e-mail não está disponível neste ambiente.`;
 
     estadoFormulario.classList.add("oculto");
     estadoConfirmacao.classList.remove("oculto");
 
     // Reseta o botão por garantia
-    btnEnviar.textContent = "Enviar instruções";
+    btnEnviar.textContent = "Simular recuperação";
     btnEnviar.disabled = false;
 
     // Toast verde bem visível — diferente da cor de fundo da página
-    mostrarMensagem("E-mail enviado com sucesso! ✓", "sucesso");
+    mostrarMensagem("Demonstração concluída. Nenhum e-mail foi enviado.", "sucesso");
   }
 
   // Botão "Não recebi o e-mail" — volta pro formulário e avisa que reenviou

@@ -71,79 +71,34 @@ namespace LivrariaPIM.Controllers
                 Checkout = PedidoCheckoutStorage.Read(p.CheckoutJson)
             }));
         }
-        // GET TODOS
+        private static object DadosAdministrativos(Pedido pedido) => new
+        {
+            pedido.Id, pedido.Data, pedido.Status, pedido.TipoEntrega, pedido.Frete, pedido.Total,
+            Cliente = new { pedido.Cliente!.Id, pedido.Cliente.Nome, pedido.Cliente.Email },
+            Itens = pedido.Itens!.Select(i => new { i.LivroId, Titulo = i.Livro!.Titulo, i.Quantidade, i.PrecoUnitario }),
+            Checkout = PedidoCheckoutStorage.Read(pedido.DadosCheckoutJson)
+        };
+
         [HttpGet]
         [Authorize(Roles = "Funcionario")]
         public IActionResult Get()
         {
-            var pedidos = _context.Pedidos
-                .Include(p => p.Cliente)
-                .Include(p => p.Itens)
-                .ThenInclude(i => i.Livro)
-                .OrderByDescending(p => p.Data)
-                .Select(p => new
-                {
-                    p.Id,
-                    p.Data,
-                    p.Status,
-                    Cliente = new
-                    {
-                        p.Cliente!.Id,
-                        p.Cliente.Nome,
-                        p.Cliente.Email
-                    },
-                    Itens = p.Itens!.Select(i => new
-                    {
-                        i.LivroId,
-                        Titulo = i.Livro!.Titulo,
-                        i.Quantidade,
-                        i.PrecoUnitario
-                    }),
-                    Total = p.Itens!.Sum(i => i.Quantidade * i.PrecoUnitario)
-                })
-                .ToList();
-
-            return Ok(pedidos);
+            var pedidos = _context.Pedidos.AsNoTracking()
+                .Include(p => p.Cliente).Include(p => p.Itens!).ThenInclude(i => i.Livro)
+                .OrderByDescending(p => p.Data).ToList();
+            return Ok(pedidos.Select(DadosAdministrativos));
         }
 
         [HttpGet("{id}")]
         [Authorize(Roles = "Funcionario")]
         public IActionResult GetById(int id)
         {
-            var pedido = _context.Pedidos
-                .Where(p => p.Id == id)
-                .Select(p => new
-                {
-                    p.Id,
-                    p.Data,
-                    p.Status,
-                    Cliente = new
-                    {
-                        p.Cliente!.Id,
-                        p.Cliente.Nome,
-                        p.Cliente.Email
-                    },
-                    Itens = p.Itens!.Select(i => new
-                    {
-                        i.LivroId,
-                        Titulo = i.Livro!.Titulo,
-                        i.Quantidade,
-                        i.PrecoUnitario
-                    }),
-                    Total = p.Itens!.Sum(i =>
-                        i.Quantidade * i.PrecoUnitario)
-                })
-                .FirstOrDefault();
-
-            if (pedido == null)
-            {
-                return NotFound(new
-                {
-                    mensagem = "Pedido não encontrado."
-                });
-            }
-
-            return Ok(pedido);
+            var pedido = _context.Pedidos.AsNoTracking()
+                .Include(p => p.Cliente).Include(p => p.Itens!).ThenInclude(i => i.Livro)
+                .SingleOrDefault(p => p.Id == id);
+            return pedido == null
+                ? NotFound(new { mensagem = "Pedido não encontrado." })
+                : Ok(DadosAdministrativos(pedido));
         }
 
         // POST

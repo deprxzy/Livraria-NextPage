@@ -9,7 +9,8 @@ const FRETE_PADRAO = 12.9;
  * @returns {Array}
  */
 function lerCarrinho() {
-  return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+  try { const valor = JSON.parse(localStorage.getItem(CART_KEY) || "[]"); return Array.isArray(valor) ? valor.filter(item => item && Number(item.quantidade) > 0 && Number.isFinite(Number(item.preco))) : []; }
+  catch { localStorage.removeItem(CART_KEY); return []; }
 }
 
 /**
@@ -152,7 +153,7 @@ async function consultarEstoqueLivro(idProduto) {
 async function adicionarAoCarrinho(produto) {
     if (!estaLogado()) {
         window.location.href = "login.html?redirect=" +
-            encodeURIComponent(window.location.pathname.split("/").pop());
+            encodeURIComponent(window.location.pathname.split("/").pop() + window.location.search);
         return;
     }
 
@@ -413,7 +414,8 @@ function renderizarCarrinho() {
  */
 function configurarBotoesAdicionar() {
   document.querySelectorAll("button").forEach((botao) => {
-    if (!botao.textContent.toLowerCase().includes("adicionar ao carrinho")) return;
+    if (!botao.textContent.toLowerCase().includes("adicionar ao carrinho") || botao.dataset.carrinhoConfigurado) return;
+    botao.dataset.carrinhoConfigurado="true";
 
     botao.addEventListener("click", () => {
         const produto = buscarDadosDaPaginaLivro(botao) || buscarDadosDoCard(botao);
@@ -423,3 +425,19 @@ function configurarBotoesAdicionar() {
     });
   });
 }
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  for (const kind of ["cupom","frete"]) {
+    const form=document.querySelector(`.caixa-${kind}`);if(!form)continue;
+    const result=document.createElement("p");result.setAttribute("role","status");result.style.cssText="font-size:14px;margin-top:10px;color:#334155";form.append(result);
+    form.addEventListener("submit",event=>{
+      event.preventDefault();
+      if(kind==="cupom"){result.textContent=document.getElementById("cupom").value.trim()?"Não há cupons ativos nesta versão. O total permanece sem desconto.":"Digite um cupom para consultar.";return;}
+      const cep=document.getElementById("cep").value.replace(/\D/g,"");
+      if(cep.length!==8){result.textContent="Informe um CEP com 8 dígitos.";return;}
+      const cart=lerCarrinho();if(!cart.length){result.textContent="Adicione um livro para calcular a entrega.";return;}
+      const {frete}=calcularTotais(cart,"padrao");result.textContent=`Entrega padrão: ${frete?moeda.format(frete):"grátis"}. Entrega expressa disponível no checkout por ${moeda.format(24.90)}.`;
+    });
+  }
+});

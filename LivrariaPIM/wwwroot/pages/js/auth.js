@@ -18,9 +18,29 @@ const USUARIO_DEMO = {
 
 // ── Funções de sessão ──────────────────────────────────────────────
 
+function limparSessaoCliente(limparDados = false) {
+  if(limparDados){for(const key of ["nextpage-cart","nextpage-last-order","nextpage-historico-pedidos"]) localStorage.removeItem(key);}
+  localStorage.removeItem(AUTH_KEY);
+  sessionStorage.removeItem(AUTH_KEY);
+}
 function obterUsuarioLogado() {
-  const dados = localStorage.getItem(AUTH_KEY) || sessionStorage.getItem(AUTH_KEY);
-  return dados ? JSON.parse(dados) : null;
+  try {
+    const dados = localStorage.getItem(AUTH_KEY) || sessionStorage.getItem(AUTH_KEY);
+    if (!dados) return null;
+    const usuario = JSON.parse(dados);
+    const parte = usuario.token?.split(".")[1];
+    if (!parte) { limparSessaoCliente(true); return null; }
+    const payload = JSON.parse(atob(parte.replace(/-/g,"+").replace(/_/g,"/").padEnd(Math.ceil(parte.length/4)*4,"=")));
+    if (!payload.exp || payload.exp * 1000 <= Date.now()) { limparSessaoCliente(true); return null; }
+    return { ...usuario, nome: usuario.nome || usuario.email?.split("@")[0] || "Cliente" };
+  } catch { limparSessaoCliente(true); return null; }
+}
+function destinoSeguroLogin(destino) {
+  try {
+    const url = new URL(destino || "minha-conta.html", location.href);
+    if (url.origin !== location.origin || !/^\/pages\/[a-z-]+\.html$/.test(url.pathname) || /\/(login|cadastro)\.html$/.test(url.pathname)) return "minha-conta.html";
+    return url.pathname.split("/").pop() + url.search + url.hash;
+  } catch { return "minha-conta.html"; }
 }
 
 function estaLogado() {
@@ -39,6 +59,13 @@ function obterTokenCliente() {
 }
 
 function salvarSessao(usuario, lembrar = false) {
+  const anterior = obterUsuarioLogado();
+  if (anterior && (anterior.id && usuario.id ? String(anterior.id) !== String(usuario.id) : anterior.email !== usuario.email)) {
+    localStorage.removeItem("nextpage-cart");
+    localStorage.removeItem("nextpage-last-order");
+    localStorage.removeItem("nextpage-historico-pedidos");
+  }
+  limparSessaoCliente();
   const storage = lembrar ? localStorage : sessionStorage;
   storage.setItem(AUTH_KEY, JSON.stringify(usuario));
 }
@@ -47,6 +74,9 @@ function fazerLogout() {
   localStorage.removeItem(AUTH_KEY);
   sessionStorage.removeItem(AUTH_KEY);
   localStorage.removeItem(SESSION_KEY);
+  localStorage.removeItem("nextpage-cart");
+  localStorage.removeItem("nextpage-last-order");
+  localStorage.removeItem("nextpage-historico-pedidos");
   window.location.href = "login.html";
 }
 
@@ -78,6 +108,10 @@ async function tentarLogin(email, senha, lembrar) {
             lembrar: lembrar
         };
 
+        const perfilResposta = await fetch("/api/Cliente/meu-perfil", { headers: { Authorization: `Bearer ${dados.token}` } });
+        if (!perfilResposta.ok) return false;
+        const perfil = await perfilResposta.json();
+        Object.assign(usuario, { id: perfil.id, nome: perfil.nome, email: perfil.email, telefone: perfil.telefone, dataCriacao: perfil.dataCadastro?.split("T")[0] });
         salvarSessao(usuario, lembrar);
 
         return true;
@@ -154,7 +188,7 @@ function atualizarPerfil(campos) {
 
 function protegerPagina() {
   if (!estaLogado()) {
-    window.location.href = "login.html?redirect=" + encodeURIComponent(window.location.pathname.split("/").pop());
+    window.location.href = "login.html?redirect=" + encodeURIComponent(window.location.pathname.split("/").pop() + window.location.search + window.location.hash);
   }
 }
 
@@ -169,10 +203,9 @@ function atualizarNavbarAuth() {
     const iniciais = usuario.nome.split(" ").map(p => p[0]).slice(0, 2).join("").toUpperCase();
 
     linkLogin.href = "minha-conta.html";
-    linkLogin.innerHTML = `
-      <span class="avatar-nav">${iniciais}</span>
-      <span class="nome-nav">${usuario.nome.split(" ")[0]}</span>
-    `;
+    const avatar = document.createElement("span"); avatar.className = "avatar-nav"; avatar.textContent = iniciais;
+    const nome = document.createElement("span"); nome.className = "nome-nav"; nome.textContent = usuario.nome.split(" ")[0];
+    linkLogin.replaceChildren(avatar, nome);
     linkLogin.classList.add("link-usuario-logado");
   } else {
     linkLogin.href = "login.html";

@@ -51,7 +51,7 @@ function obterLivrosVistos() {
 
 function obterTodosLivrosComprados(pedidos) {
   const todos = {};
-  pedidos.forEach(p => p.itens.forEach(item => {
+  pedidos.filter(p => p.status !== "cancelado").forEach(p => p.itens.forEach(item => {
     todos[item.id] = { ...item, dataCompra: p.data, pedidoId: p.id };
   }));
   return Object.values(todos);
@@ -59,7 +59,7 @@ function obterTodosLivrosComprados(pedidos) {
 
 function categoriasMaisCompradas(pedidos) {
   const contagem = {};
-  pedidos.forEach(p => p.itens.forEach(item => {
+  pedidos.filter(p => p.status !== "cancelado").forEach(p => p.itens.forEach(item => {
     contagem[item.categoria] = (contagem[item.categoria] || 0) + 1;
   }));
   return Object.entries(contagem).sort((a, b) => b[1] - a[1]);
@@ -278,6 +278,9 @@ async function carregarPedidosReais() {
         data: new Date(pedido.data).toLocaleDateString("pt-BR"),
         status: pedido.status.toLowerCase(),
         total: pedido.total,
+        frete: pedido.frete,
+        tipoEntrega: pedido.tipoEntrega,
+        checkout: pedido.checkout,
 
         itens: pedido.itens.map(item => {
             const livro = livrosPorId.get(String(item.livroId));
@@ -292,7 +295,7 @@ async function carregarPedidosReais() {
 
                 imagem: livro?.imagemUrl
                     ? "/" + livro.imagemUrl.replace(/^\/+/, "")
-                    : "/assets/img/sem-capa.png"
+                    : "/assets/img/sem-capa.svg"
             };
         })
     }));
@@ -330,7 +333,7 @@ function renderizarPainel() {
   setTexto(".perfil-data", `Membro desde ${formatarData(usuario.dataCriacao)}`);
   setTexto(".stat-pedidos", pedidos.length);
   setTexto(".stat-livros", livros.length);
-  setTexto(".stat-gasto", moeda.format(pedidos.reduce((s, p) => s + p.total, 0)));
+  setTexto(".stat-gasto", moeda.format(pedidos.filter(p => p.status !== "cancelado").reduce((s, p) => s + p.total, 0)));
 
   // Barra de nível
   const barra = document.querySelector(".barra-nivel-fill");
@@ -342,7 +345,7 @@ function renderizarPainel() {
     );
 
   // Dashboard cards
-  setTexto(".dash-total-compras", moeda.format(pedidos.reduce((s, p) => s + p.total, 0)));
+  setTexto(".dash-total-compras", moeda.format(pedidos.filter(p => p.status !== "cancelado").reduce((s, p) => s + p.total, 0)));
   setTexto(".dash-livros", quantidadeLivros);
   setTexto(".dash-ultima-compra", ultimoPedido ? ultimoPedido.data : "-");
   setTexto(".dash-categoria", categorias[0]?.[0] || "-");
@@ -488,6 +491,7 @@ function abrirModalPedido(pedido) {
             // Na próxima etapa, abriremos o formulário de avaliação.
         });
     });
+  adicionarEntregaPedido(modal, pedido);
   modal.querySelector(".fechar-modal").addEventListener("click", () => modal.remove());
   modal.addEventListener("click", e => { if (e.target === modal) modal.remove(); });
 }
@@ -746,7 +750,7 @@ async function renderizarVistoRecentemente() {
             const imagem = document.createElement("img");
             imagem.src = livro.imagemUrl
                 ? "/" + livro.imagemUrl.replace(/^\/+/, "")
-                : "/assets/img/sem-capa.png";
+                : "/assets/img/sem-capa.svg";
             imagem.alt = `Capa do livro ${livro.titulo}`;
 
             const informacoes = document.createElement("div");
@@ -858,7 +862,7 @@ async function renderizarRecomendacoes(pedidos) {
             const imagem = document.createElement("img");
             imagem.src = livro.imagemUrl
                 ? "/" + livro.imagemUrl.replace(/^\/+/, "")
-                : "/assets/img/sem-capa.png";
+                : "/assets/img/sem-capa.svg";
             imagem.alt = `Capa do livro ${livro.titulo}`;
 
             const informacoes = document.createElement("div");
@@ -1039,6 +1043,8 @@ function configurarNavegacaoConta() {
   const secoes = document.querySelectorAll(".secao-conta");
 
   abas.forEach(aba => {
+    if (!aba.dataset.aba || aba.dataset.navegacaoConfigurada) return;
+    aba.dataset.navegacaoConfigurada="true";
     aba.addEventListener("click", () => {
       const alvo = aba.dataset.aba;
 
@@ -1136,3 +1142,25 @@ function configurarBotoesMostrarSenha() {
     });
 }
 
+
+function adicionarEntregaPedido(modal, pedido) {
+  const body=modal.querySelector(".modal-corpo");
+  const section=document.createElement("section");section.className="pedido-entrega-dados";
+  section.style.cssText="padding:16px 0;border-top:1px solid #e2e8f0;margin-top:16px";
+  const heading=document.createElement("h4");heading.textContent="Entrega e pagamento";section.append(heading);
+  const line=text=>{const p=document.createElement("p");p.textContent=text;section.append(p);};
+  line(`Frete: ${moeda.format(pedido.frete||0)} • ${pedido.tipoEntrega==="expressa"?"Entrega expressa":"Entrega padrão"}`);
+  const data=pedido.checkout;
+  if(data){line(`Destinatário: ${data.nome}`);line(`${data.rua}, ${data.numero}${data.complemento?" • "+data.complemento:""}`);line(`${data.bairro} • ${data.cidade}/${data.estado} • CEP ${data.cep}`);line(`Pagamento demonstrativo: ${{cartao:"Cartão de crédito",pix:"Pix",boleto:"Boleto"}[data.metodoPagamento]||"Não informado"}${data.cartaoFinal?" • final "+data.cartaoFinal:""}`);}
+  else line("Pedido antigo sem dados de endereço registrados.");
+  if(["pendente","em preparação"].includes(pedido.status)){
+    const cancel=document.createElement("button");cancel.className="btn-ver-pedido";cancel.type="button";cancel.textContent="Cancelar pedido";
+    cancel.addEventListener("click",async()=>{
+      if(!confirm(`Cancelar o pedido #${pedido.id}? Os itens voltarão ao estoque.`))return;
+      cancel.disabled=true;
+      try{const response=await fetch(`/api/Pedido/${pedido.id}/cancelar`,{method:"POST",headers:{Authorization:`Bearer ${obterTokenCliente()}`}});const data=await response.json();if(!response.ok)throw new Error(data.mensagem||"Não foi possível cancelar.");modal.remove();await carregarPedidosReais();renderizarPainel();mostrarMensagem(data.mensagem);}
+      catch(error){mostrarMensagem(error.message);}finally{cancel.disabled=false;}
+    });section.append(cancel);
+  }
+  body.append(section);
+}

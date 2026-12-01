@@ -62,7 +62,7 @@ function renderizarCheckout() {
       Confirmar pedido
     </a>
 
-    <p class="mensagem-segura">Pagamento protegido e dados criptografados.</p>
+    <p class="mensagem-segura">Demonstração acadêmica: nenhuma cobrança real será realizada.</p>
   `;
 
   // Evento de confirmação do pedido
@@ -128,7 +128,9 @@ function renderizarCheckout() {
                 },
                 body: JSON.stringify({
                     itens,
-                    tipoEntrega: tipoEntregaSelecionada
+                    tipoEntrega: tipoEntregaSelecionada,
+                    origem: "web",
+                    checkout: lerDadosCheckout()
                 })
             });
 
@@ -163,7 +165,8 @@ function renderizarCheckout() {
                 formaPagamento,
                 total: resultado.total,
                 frete: resultado.frete,
-                subtotal
+                subtotal,
+                checkout: resultado.checkout
             }));
 
 
@@ -194,8 +197,16 @@ function renderizarPedidoConfirmado() {
   const pagina = document.querySelector(".pagina-confirmacao");
   if (!pagina) return;
 
-  const pedido = JSON.parse(localStorage.getItem(ORDER_KEY));
-  if (!pedido) return;
+  let pedido;
+  try { pedido = JSON.parse(localStorage.getItem(ORDER_KEY)); } catch { localStorage.removeItem(ORDER_KEY); }
+  if (!pedido || !Array.isArray(pedido.itens) || !Number.isFinite(Number(pedido.total))) {
+    pagina.replaceChildren();
+    const section=document.createElement("section");section.className="detalhes-pedido";
+    const title=document.createElement("h1");title.textContent="Nenhum pedido para exibir";
+    const text=document.createElement("p");text.textContent="Finalize uma compra ou consulte os pedidos da sua conta.";
+    const link=document.createElement("a");link.href="minha-conta.html#pedidos";link.textContent="Ver meus pedidos";
+    section.append(title,text,link);pagina.append(section);return;
+  }
 
   // Detalhes do pedido (número, data, total, etc.)
   const detalhes = pagina.querySelector(".detalhes-pedido dl");
@@ -261,7 +272,7 @@ function validarFormulariosCheckout() {
 
   if (validade) {
     const ehValida = validadeCartaoEhAtualOuFutura(validade.value);
-    validade.setCustomValidity(ehValida ? "" : "A validade deve ser igual ou posterior a 05/26.");
+    validade.setCustomValidity(validade.disabled || ehValida ? "" : "Informe uma validade presente ou futura.");
   }
 
   for (const formulario of formularios) {
@@ -285,7 +296,8 @@ function validadeCartaoEhAtualOuFutura(valor) {
 
   const mes          = Number(resultado[1]);
   const ano          = 2000 + Number(resultado[2]);
-  const dataMinima   = new Date(2026, 4, 1);
+  const hoje = new Date();
+  const dataMinima = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
   const dataInformada = new Date(ano, mes - 1, 1);
 
   return dataInformada >= dataMinima;
@@ -402,7 +414,7 @@ function configurarValidacoesCheckout() {
 
   validade?.addEventListener("blur", () => {
     if (validade.value && !validadeCartaoEhAtualOuFutura(validade.value)) {
-      validade.setCustomValidity("A validade deve ser igual ou posterior a 05/26.");
+      validade.setCustomValidity("Informe uma validade presente ou futura.");
     } else {
       validade.setCustomValidity("");
     }
@@ -502,3 +514,18 @@ function configurarPagamentoSimulado() {
     atualizarPagamento();
 }
 
+
+
+function lerDadosCheckout() {
+  const value=id=>document.getElementById(id)?.value.trim()||"";
+  const radios=[...document.querySelectorAll('.metodos-pagamento input[type="radio"]')];
+  const method=["cartao","pix","boleto"][radios.findIndex(input=>input.checked)]||"";
+  const card=value("cartao").replace(/\D/g,"");
+  return {nome:value("nome"),email:value("email"),telefone:value("telefone"),cpf:value("cpf"),cep:value("cep"),rua:value("rua"),numero:value("numero"),complemento:value("complemento"),bairro:value("bairro"),cidade:value("cidade"),estado:value("estado"),metodoPagamento:method,cartaoFinal:method==="cartao"?card.slice(-4):null,parcelas:method==="cartao"?1:null};
+}
+document.addEventListener("DOMContentLoaded",async()=>{
+  if(!document.querySelector(".pagina-checkout")||typeof obterTokenCliente!=="function"||!obterTokenCliente()) return;
+  try { const response=await fetch("/api/Cliente/meu-perfil",{headers:{Authorization:`Bearer ${obterTokenCliente()}`}}); if(!response.ok) return; const data=await response.json();
+    for(const id of ["nome","email","telefone"]){const input=document.getElementById(id);if(input&&!input.value) input.value=data[id]||"";}
+  } catch { /* Manual entry remains available if profile loading fails. */ }
+});

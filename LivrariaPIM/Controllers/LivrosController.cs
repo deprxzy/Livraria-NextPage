@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using Microsoft.AspNetCore.Mvc;
 using LivrariaPIM.Data;
 using LivrariaPIM.Models;
@@ -201,6 +201,9 @@ namespace LivrariaPIM.Controllers
 
             if (livro == null)
                 return NotFound(new { mensagem = "Livro não encontrado." });
+
+            if (_context.ItemPedidos.Any(i => i.LivroId == id) || _context.Avaliacoes.Any(av => av.LivroId == id))
+                return Conflict(new { mensagem = "Este livro está vinculado a pedidos ou avaliações. Para interromper as vendas, ajuste o estoque para zero." });
 
             _context.Livros.Remove(livro);
             _context.SaveChanges();

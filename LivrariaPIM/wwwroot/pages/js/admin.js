@@ -840,7 +840,7 @@ async function carregarPedidosAdmin() {
             const dados = [
                 `#${pedido.id}`,
                 pedido.cliente?.nome || "Cliente não identificado",
-                `${pedido.itens?.length || 0} livro(s)`,
+                `${(pedido.itens||[]).reduce((s,i)=>s+Number(i.quantidade||0),0)} livro(s)`,
                 Number(pedido.total).toLocaleString("pt-BR", {
                     style: "currency",
                     currency: "BRL"
@@ -1035,6 +1035,11 @@ async function carregarPedidosAdmin() {
         });
 
         // Adiciona o botão à tabela
+            const detalhes=document.createElement("button");
+            detalhes.type="button";detalhes.className="btn-acao ver";detalhes.textContent="Ver detalhes";
+            detalhes.addEventListener("click",()=>abrirDetalhesPedidoAdmin(pedido));
+            celulaAcoes.appendChild(detalhes);
+            botaoStatus.disabled=pedido.status === "Cancelado";
         celulaAcoes.appendChild(botaoStatus);
         linha.appendChild(celulaAcoes);
 
@@ -1788,7 +1793,8 @@ async function carregarLivrosAdmin() {
                     }
 
                     if (!resposta.ok) {
-                        throw new Error(`Erro ao excluir livro: HTTP ${resposta.status}`);
+                        const dadosErro=await resposta.json().catch(()=>({}));
+                        throw new Error(dadosErro.mensagem || `Erro ao excluir livro: HTTP ${resposta.status}`);
                     }
 
                     notificarAdmin("Livro excluído com sucesso!", "sucesso");
@@ -1828,7 +1834,19 @@ function iniciarFormularioLivros() {
         return;
     }
 
+    const imagemInput=document.getElementById("livro-imagem");
+    const preview=document.getElementById("imagem-preview");
+    let previaUrl;
+    imagemInput?.addEventListener("change",()=>{
+        const file=imagemInput.files[0];
+        if(previaUrl){URL.revokeObjectURL(previaUrl);previaUrl=null;}
+        if(!file)return;
+        if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024){imagemInput.value="";notificarAdmin("Selecione JPG, PNG ou WebP de até 5 MB.","erro");return;}
+        previaUrl=URL.createObjectURL(file);preview.src=previaUrl;preview.style.display="block";
+    });
     btnNovo.addEventListener("click", () => {
+        preview.removeAttribute("src");preview.style.display="none";
+
         livroEmEdicaoId = null;
 
         document.getElementById("form-cadastro-livro").reset();
@@ -2087,4 +2105,21 @@ function notificarAdmin(mensagem, tipo = "sucesso") {
     document.body.appendChild(notificacao);
 
     setTimeout(() => notificacao.remove(), 3500);
+}
+
+function abrirDetalhesPedidoAdmin(pedido) {
+  const overlay=document.createElement("div");overlay.className="detalhes-pedido-admin";
+  overlay.style.cssText="position:fixed;inset:0;z-index:10000;background:#0008;display:grid;place-items:center;padding:20px";
+  const dialog=document.createElement("section");dialog.setAttribute("role","dialog");dialog.setAttribute("aria-modal","true");
+  dialog.style.cssText="background:white;color:#172554;padding:24px;border-radius:14px;width:min(680px,100%);max-height:85vh;overflow:auto";
+  const title=document.createElement("h2");title.textContent=`Pedido #${pedido.id}`;dialog.append(title);
+  const line=text=>{const p=document.createElement("p");p.textContent=text;dialog.append(p);};
+  line(`Cliente: ${pedido.cliente?.nome||"Não informado"} • ${pedido.cliente?.email||""}`);
+  line(`Status: ${pedido.status}`);line(`Total: ${moeda.format(pedido.total)} • Frete: ${moeda.format(pedido.frete||0)}`);
+  const data=pedido.checkout;
+  if(data){line(`Destinatário: ${data.nome} • ${data.telefone}`);line(`${data.rua}, ${data.numero}${data.complemento?" • "+data.complemento:""}`);line(`${data.bairro} • ${data.cidade}/${data.estado} • CEP ${data.cep}`);line(`Pagamento demonstrativo: ${{cartao:"Cartão de crédito",pix:"Pix",boleto:"Boleto"}[data.metodoPagamento]||"Não informado"}${data.cartaoFinal?" • final "+data.cartaoFinal:""}`);}
+  else line("Este pedido antigo não possui endereço registrado.");
+  for(const item of pedido.itens||[])line(`${item.titulo}: ${item.quantidade} × ${moeda.format(item.precoUnitario)}`);
+  const close=document.createElement("button");close.type="button";close.className="btn-acao";close.textContent="Fechar";close.addEventListener("click",()=>overlay.remove());dialog.append(close);
+  overlay.append(dialog);overlay.addEventListener("click",event=>{if(event.target===overlay)overlay.remove();});overlay.addEventListener("keydown",event=>{if(event.key==="Escape")overlay.remove();});document.body.append(overlay);close.focus();
 }

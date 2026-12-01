@@ -71,110 +71,23 @@ function configurarCardsLivros() {
 
 
 async function configurarFiltrosLivros() {
-    const select = document.getElementById("filtro-genero");
-    const grade = document.querySelector(".catalogo-livros");
-
-    if (!select || !grade) return;
-
-    // Evita configurar o filtro mais de uma vez
-    if (select.dataset.configurado === "true") return;
-    select.dataset.configurado = "true";
-
-    let mensagemVazia = grade.querySelector(".mensagem-filtro-vazio");
-
-    if (!mensagemVazia) {
-        mensagemVazia = document.createElement("p");
-        mensagemVazia.className = "mensagem-filtro-vazio oculto";
-        mensagemVazia.textContent = "Nenhum livro encontrado nessa categoria.";
-        grade.appendChild(mensagemVazia);
-    }
-
-    function aplicarFiltro() {
-        const generoSelecionado = select.value;
-        let totalVisivel = 0;
-
-        grade.querySelectorAll(".card-livro").forEach(card => {
-            const generoLivro = card.dataset.generoId;
-
-            const mostrar =
-                generoSelecionado === "" ||
-                generoLivro === generoSelecionado;
-
-            card.classList.toggle("oculto", !mostrar);
-
-            if (mostrar) totalVisivel++;
-        });
-
-        if (mensagemVazia) {
-            mensagemVazia.classList.toggle(
-                "oculto",
-                totalVisivel > 0
-            );
-        }
-    }
-
-    try {
-        const resposta = await fetch("/api/Genero");
-
-        if (!resposta.ok) {
-            throw new Error(`Erro HTTP: ${resposta.status}`);
-        }
-
-        const generos = await resposta.json();
-
-        select.innerHTML = "";
-
-        const opcaoTodos = document.createElement("option");
-        opcaoTodos.value = "";
-        opcaoTodos.textContent = "Todos os gêneros";
-        select.appendChild(opcaoTodos);
-
-        generos.forEach(genero => {
-            const opcao = document.createElement("option");
-            opcao.value = String(genero.id);
-            opcao.textContent = genero.nome;
-            select.appendChild(opcao);
-        });
-
-        // Recupera o gênero escolhido na página de categorias
-        const parametros = new URLSearchParams(window.location.search);
-        const generoIdUrl = parametros.get("generoId");
-
-        if (
-            generoIdUrl &&
-            Array.from(select.options).some(
-                opcao => opcao.value === generoIdUrl
-            )
-        ) {
-            select.value = generoIdUrl;
-        }
-
-        select.addEventListener("change", () => {
-            aplicarFiltro();
-
-            // Atualiza a URL sem recarregar a página
-            const url = new URL(window.location.href);
-
-            if (select.value) {
-                url.searchParams.set("generoId", select.value);
-            } else {
-                url.searchParams.delete("generoId");
-            }
-
-            url.searchParams.delete("categoria");
-            window.history.replaceState({}, "", url);
-        });
-
-        aplicarFiltro();
-
-    } catch (erro) {
-        console.error("Erro ao carregar gêneros:", erro);
-        select.innerHTML = '<option value="">Erro ao carregar gêneros</option>';
-        select.disabled = true;
-    }
+  const select=document.getElementById("filtro-genero");
+  if(!select || select.dataset.configurado) return;
+  const response=await fetch("/api/Genero");
+  if(!response.ok){select.innerHTML='<option value="">Todos os gêneros</option>';return;}
+  const generos=await response.json();select.replaceChildren(new Option("Todos os gêneros",""));
+  for(const genero of generos) select.add(new Option(genero.nome,String(genero.id)));
+  const params=new URLSearchParams(location.search);
+  const slug=params.get("categoria");
+  const aliases={ficcao:"literatura",classicos:"literatura",programacao:"tecnologia"};
+  const categoria=generos.find(g=>criarId(g.nome)===(aliases[slug]||slug));
+  const id=params.get("generoId")||(categoria?String(categoria.id):"");
+  if([...select.options].some(o=>o.value===id)) select.value=id;
+  select.addEventListener("change",()=>{
+    const url=new URL(location.href);if(select.value)url.searchParams.set("generoId",select.value);else url.searchParams.delete("generoId");url.searchParams.delete("categoria");history.replaceState({},"",url);
+    filtrarCards(document.getElementById("campo-pesquisa")?.value||"");
+  });select.dataset.configurado="true";
 }
-
-
 
 // ── Links de categorias ───────────────────────────────────────────
 
@@ -222,7 +135,9 @@ async function exibirLivrosDoBanco() {
 
     if (!grade) return;
 
-    const livros = await buscarLivrosDaAPI();
+    let livros;
+    try { livros = await buscarLivrosDaAPI(); }
+    catch { grade.textContent="Não foi possível carregar o catálogo. Confira a conexão e atualize a página."; return; }
 
     // Evita apagar o catálogo caso a API falhe
     if (!Array.isArray(livros)) return;
@@ -256,7 +171,7 @@ async function exibirLivrosDoBanco() {
 
         imagem.src = livro.imagemUrl
             ? "/" + livro.imagemUrl.replace(/^\/+/, "")
-            : "/assets/img/sem-capa.png";
+            : "/assets/img/sem-capa.svg";
         imagem.alt = `Capa do livro ${livro.titulo}`;
 
         const informacoes = document.createElement("div");
@@ -288,6 +203,7 @@ async function exibirLivrosDoBanco() {
         // Botão para adicionar o livro ao carrinho
         const botaoComprar = document.createElement("button");
         botaoComprar.type = "button";
+        botaoComprar.dataset.carrinhoConfigurado="true";
         botaoComprar.textContent = "Adicionar ao carrinho";
 
         // Impede a compra de livros sem estoque
@@ -328,6 +244,10 @@ async function exibirLivrosDoBanco() {
     });
     // Os livros já estão na tela; agora podemos aplicar o filtro
     await configurarFiltrosLivros();
+    configurarCardsLivros();
+    configurarBotoesAdicionar();
+    filtrarCards(document.getElementById("campo-pesquisa")?.value || new URLSearchParams(location.search).get("q") || "");
+    grade.dataset.carregado="true";
 }
 
 // Executa automaticamente quando a página carregar

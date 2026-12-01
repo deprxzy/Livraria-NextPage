@@ -4,12 +4,8 @@ async function renderizarDetalheLivroDinamico() {
 
     const id = new URLSearchParams(window.location.search).get("id");
 
-    if (!id || !/^\d+$/.test(id)) {
-        console.warn("ID de livro inválido ou ausente.");
-        return;
-    }
-
     try {
+        if (!id || !/^\d+$/.test(id)) throw new Error("Selecione um livro no catálogo.");
         const resposta = await fetch(`/api/Livros/${id}`);
 
         if (!resposta.ok) {
@@ -40,7 +36,7 @@ async function renderizarDetalheLivroDinamico() {
         if (capa) {
             capa.src = livro.imagemUrl
                 ? "/" + livro.imagemUrl.replace(/^\/+/, "")
-                : "/assets/img/sem-capa.png";
+                : "/assets/img/sem-capa.svg";
 
             capa.alt = `Capa do livro ${livro.titulo}`;
         }
@@ -231,7 +227,7 @@ async function carregarLivrosRelacionados(livroAtual) {
             const imagem = document.createElement("img");
             imagem.src = livro.imagemUrl
                 ? "/" + livro.imagemUrl.replace(/^\/+/, "")
-                : "/assets/img/sem-capa.png";
+                : "/assets/img/sem-capa.svg";
             imagem.alt = `Capa do livro ${livro.titulo}`;
 
             const informacoes = document.createElement("div");

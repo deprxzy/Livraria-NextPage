@@ -1,4 +1,4 @@
-﻿// NextPage - Categorias cadastradas no SQL Server
+// NextPage - Categorias cadastradas no SQL Server
 
 async function carregarCategorias() {
     const grade = document.getElementById("grade-categorias");
@@ -93,7 +93,7 @@ async function carregarLivrosMaisVendidos() {
             const imagem = document.createElement("img");
             imagem.src = livro.imagemUrl
                 ? "/" + livro.imagemUrl.replace(/^\/+/, "")
-                : "/assets/img/sem-capa.png";
+                : "/assets/img/sem-capa.svg";
             imagem.alt = `Capa do livro ${livro.titulo}`;
 
             const informacoes = document.createElement("div");

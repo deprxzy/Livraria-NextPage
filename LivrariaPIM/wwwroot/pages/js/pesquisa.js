@@ -32,6 +32,7 @@ function filtrarCards(valorBruto) {
   if (!grade) return;
 
   const termo = textoNormalizado(valorBruto);
+  const genero = document.getElementById("filtro-genero")?.value || "";
   const cards = grade.querySelectorAll(".card-livro");
 
   // Cria a mensagem de "nenhum resultado" se ainda não existir
@@ -42,27 +43,20 @@ function filtrarCards(valorBruto) {
     grade.appendChild(mensagem);
   }
 
-  // Quando o usuário pesquisa, volta o filtro de categoria pra "Todos"
-  if (filtros && termo) {
-    filtros.querySelectorAll("button").forEach((b) => b.classList.remove("ativo"));
-    const btnTodos = filtros.querySelector("button");
-    if (btnTodos) btnTodos.classList.add("ativo");
-  }
-
   let visiveis = 0;
   cards.forEach((card) => {
     const titulo    = textoNormalizado(card.querySelector("h3")?.textContent || "");
     const autor     = textoNormalizado(card.querySelector(".autor-livro")?.textContent || "");
     const categoria = textoNormalizado(card.querySelector(".categoria-livro")?.textContent || "");
-    const bate      = !termo || titulo.includes(termo) || autor.includes(termo) || categoria.includes(termo);
+    const bate = (!genero || card.dataset.generoId === genero) && (!termo || titulo.includes(termo) || autor.includes(termo) || categoria.includes(termo));
 
     card.classList.toggle("oculto", !bate);
     if (bate) visiveis++;
   });
 
   // Mostra ou esconde a mensagem de resultado vazio
-  if (visiveis === 0 && termo) {
-    mensagem.textContent = `Nenhum resultado para "${valorBruto}". Tente outro título, autor ou categoria.`;
+  if (visiveis === 0) {
+    mensagem.textContent = termo ? `Nenhum resultado para "${valorBruto}". Tente outro título, autor ou categoria.` : "Nenhum livro encontrado nessa categoria.";
     mensagem.classList.remove("oculto");
   } else {
     mensagem.classList.add("oculto");
